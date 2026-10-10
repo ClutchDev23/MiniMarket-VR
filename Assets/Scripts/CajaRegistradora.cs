@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using MiniMarket.Logica;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -105,7 +106,7 @@ public class CajaRegistradora : MonoBehaviour
     public Estado EstadoActual => paso == Paso.Completada ? Estado.Pagada : Estado.Vendiendo;
     public int TotalCent { get; private set; }
     public int RecibidoCent => recibido;
-    public int VueltoCent => Mathf.Max(0, recibido - TotalCent);
+    public int VueltoCent => CalculadoraVuelto.Vuelto(TotalCent, recibido);
     public int FaltaCent => Mathf.Max(0, TotalCent - recibido);
     public int EntregadoCent => entregado;
     public int CantidadArticulos { get; private set; }
@@ -153,7 +154,7 @@ public class CajaRegistradora : MonoBehaviour
     string posMensaje = "";
     Coroutine rutinaPOS;
 
-    public static readonly int[] Denominaciones = { 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10 };
+    public static readonly int[] Denominaciones = CalculadoraVuelto.Denominaciones;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ReiniciarEstatico()
@@ -813,29 +814,22 @@ public class CajaRegistradora : MonoBehaviour
     }
 
     /// <summary>Billetes/monedas (uno por elemento) que suman el monto, de mayor a menor.</summary>
-    public static List<int> DesgloseLista(int centimos)
-    {
-        var r = new List<int>();
-        int resto = centimos;
-        foreach (var d in Denominaciones)
-            while (resto >= d) { r.Add(d); resto -= d; }
-        return r;
-    }
+    public static List<int> DesgloseLista(int centimos) => CalculadoraVuelto.Desglose(centimos);
 
     /// <summary>Ej: "1 x S/ 20,  1 x S/ 5,  1 x S/ 0.20"</summary>
     public static string DesgloseVuelto(int centimos)
     {
         if (centimos <= 0) return "Sin vuelto";
         var sb = new StringBuilder();
-        int resto = centimos;
-        foreach (var d in Denominaciones)
+        var conteo = CalculadoraVuelto.Conteo(centimos);
+        for (int i = 0; i < Denominaciones.Length; i++)
         {
-            int n = resto / d;
+            int n = conteo[i];
             if (n <= 0) continue;
-            resto -= n * d;
             if (sb.Length > 0) sb.Append(",  ");
-            sb.Append(n).Append(" x ").Append(Denom(d));
+            sb.Append(n).Append(" x ").Append(Denom(Denominaciones[i]));
         }
+        int resto = CalculadoraVuelto.Resto(centimos);
         if (resto > 0) sb.Append(sb.Length > 0 ? ",  " : "").Append("(redondeo ").Append(resto).Append(" cts)");
         return sb.ToString();
     }
@@ -1118,7 +1112,7 @@ public class CajaRegistradora : MonoBehaviour
         public string calificacion, consejo;
     }
 
-    public const float SegundosVentaLenta = 120f;
+    public const float SegundosVentaLenta = EvaluadorTurno.SegundosVentaLenta;
 
     public Evaluacion Evaluar()
     {
@@ -1132,30 +1126,17 @@ public class CajaRegistradora : MonoBehaviour
             if (v.metodo == MetodoPago.Efectivo) e.efectivo++; else e.tarjeta++;
             e.erroresVuelto += v.erroresVuelto;
             if (!v.conforme) e.quejas++;
-            if (v.segundos > SegundosVentaLenta) e.lentas++;
+            if (EvaluadorTurno.EsLenta(v.segundos)) e.lentas++;
             tiempo += v.segundos;
         }
         e.abandonos = abandonos;
         e.tiempoPromedio = e.ventas > 0 ? tiempo / e.ventas : 0f;
 
-        // Nota de 0 a 20 (como en el colegio): se parte de 20 y se resta por cada falla.
-        int puntos = 20 - 2 * e.quejas - e.erroresVuelto - 3 * e.abandonos - e.lentas;
-        e.nota = Mathf.Clamp(puntos, 0, 20);
-        if (e.ventas == 0 && e.abandonos == 0) { e.nota = 0; e.calificacion = "Sin ventas todavia"; }
-        else if (e.nota >= 18) e.calificacion = "¡Excelente!";
-        else if (e.nota >= 14) e.calificacion = "Bien";
-        else if (e.nota >= 11) e.calificacion = "Regular";
-        else e.calificacion = "Necesitas practicar";
-
-        // El consejo apunta a la falla mas costosa.
-        int pQ = 2 * e.quejas, pV = e.erroresVuelto, pA = 3 * e.abandonos, pL = e.lentas;
-        int peor = Mathf.Max(Mathf.Max(pQ, pV), Mathf.Max(pA, pL));
-        if (e.ventas == 0 && e.abandonos == 0) e.consejo = "Atiende a un cliente para ver tu evaluacion.";
-        else if (peor == 0) e.consejo = "Sin errores. ¡Sigue asi!";
-        else if (peor == pA) e.consejo = "Atiende mas rapido: los clientes se cansan de esperar.";
-        else if (peor == pQ) e.consejo = "Revisa que escaneaste TODO y el metodo de pago antes de cobrar.";
-        else if (peor == pV) e.consejo = "Usa el boton Ayuda para armar el vuelto exacto.";
-        else e.consejo = "Practica el escaneo: algunas ventas pasaron de 2 minutos.";
+        // Nota de 0 a 20, calificacion y consejo: ver MiniMarket.Logica.EvaluadorTurno
+        // (logica pura, cubierta por pruebas EditMode en Assets/Tests/EditMode).
+        e.nota = EvaluadorTurno.Nota(e.ventas, e.quejas, e.erroresVuelto, e.abandonos, e.lentas);
+        e.calificacion = EvaluadorTurno.Calificacion(e.nota, e.ventas, e.abandonos);
+        e.consejo = EvaluadorTurno.Consejo(e.ventas, e.quejas, e.erroresVuelto, e.abandonos, e.lentas);
         return e;
     }
 
