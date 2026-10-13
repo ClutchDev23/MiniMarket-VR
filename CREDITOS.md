@@ -31,8 +31,8 @@ MIT (ver [LICENSE](LICENSE)); **los recursos de esta lista conservan su propia l
 
 | Recurso | Carpeta | Fuente | Licencia |
 |---|---|---|---|
-| Música de fondo | `musica/`, `Assets/Audio/Musica_de-Supermercado.mp3` (el mismo archivo) | La agregó Marlon Ayala, 13/10/2026. ⚠️ *Falta el título, el autor y el enlace* | ⚠️ *por completar* |
-| Efectos: bip, heladera y puerta | `Assets/Audio/*.wav` | Los agregó Hubert Hilario, 12/10/2026. ⚠️ *Falta la fuente* | ⚠️ *por completar* |
+| Música de fondo | `musica/`, `Assets/Audio/Musica_de-Supermercado.mp3` (el mismo archivo) | La agregó Juan Marlon Ayala Veintemilla, 13/10/2026. El archivo no incluye título ni autor en sus metadatos y no se conserva el enlace de la fuente. | No disponible en el repositorio |
+| Efectos: bip, heladera y puerta | `Assets/Audio/*.wav` | Efectos creados por Juan Marlon Ayala Veintemilla (12/10/2026). | MIT (trabajo propio del equipo) |
 | Sonidos procedurales (monedas, cajón, impresora) | `SonidosProcedurales.cs` | Generados por código por el equipo | MIT |
 | Voces de los clientes | `Assets/Resources/Voces` | Grabadas con la voz en español de Windows (*Tools › Minimarket › Clientes › Grabar voces*) | Según los términos de Microsoft para voces del sistema |
 | Reconocimiento de voz en Quest | `VozWit.cs` | Wit.ai (Meta) · wit.ai | Términos de servicio de Wit.ai |
