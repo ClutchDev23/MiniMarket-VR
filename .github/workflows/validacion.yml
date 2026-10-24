@@ -1,0 +1,34 @@
+name: Validacion
+
+# Se ejecuta en cada push y pull request: valida la base de datos de productos
+# y corre las pruebas de la logica de la caja (vuelto y nota del turno) sin Unity.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  base-de-datos:
+    name: Base de datos de productos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/validar_base_datos.py
+
+  pruebas-logica:
+    name: Pruebas de la logica (NUnit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet test tools/PruebasLogica --logger "trx;LogFileName=resultados.trx" --results-directory resultados
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-pruebas
+          path: resultados

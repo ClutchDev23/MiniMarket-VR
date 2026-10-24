@@ -125,3 +125,8 @@ UpgradeLog*.htm
 # Token de Wit.ai (privado: cada uno pone el suyo)
 /[Aa]ssets/[Rr]esources/wit_token.txt
 /[Aa]ssets/[Rr]esources/wit_token.txt.meta
+
+# Pruebas de la logica fuera de Unity (tools/PruebasLogica)
+/tools/PruebasLogica/bin/
+/tools/PruebasLogica/obj/
+/resultados/
