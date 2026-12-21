@@ -7,16 +7,16 @@ Guía para Marlon. Estado al 21/12/2026. Está en orden: si no alcanza el tiempo
 | Diseño XR | Lunes 21/12, 19:30 | `docs/entrega/Exposicion_Visual_CajeroXR.pptx` |
 | Desarrollo XR | Martes 22/12, 19:30 | El mismo PPT y la demo del juego |
 
-**Resumen:** el juego, el informe y los PPT ya se pueden presentar. Falta completar unos datos,
-probar las animaciones nuevas y medir los FPS en el Quest.
+**Resumen:** el juego, el informe y los PPT están listos para presentar. Los pendientes de las
+secciones 1 a 6 se completaron el 21/12/2026; la sección 7 queda para después del curso.
 
 ## Las ramas
 
 | Rama | Qué tiene | Estado |
 |---|---|---|
 | `main` | Juego probado, informe y PPT anteriores | Estable, sin los últimos documentos |
-| `entrega-final` | Lo de `main` más la carátula, el logo, los nombres y el PPT visual | **Usar esta para exponer** |
-| `animaciones-clientes` | Lo de `entrega-final` más las animaciones nuevas | Compila, **sin probar** |
+| `entrega-final` | Lo de `main` más la carátula, el logo, los nombres, el PPT visual y las animaciones | **Lista para exponer y unir a `main`** |
+| `animaciones-clientes` | Lo de `entrega-final` más las animaciones nuevas | **Unida a `entrega-final` y probada** (21/12/2026) |
 
 ## 1. Antes de exponer
 
