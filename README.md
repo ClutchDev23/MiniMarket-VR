@@ -472,20 +472,23 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 
 <table>
 <tr>
-<td align="center" width="25%">
-<b>Abner Gonzales</b><br>
+<td align="center" width="20%">
+<b>Abner Gonzales Alcarraz</b><br>
 <sub>Juego e interacción</sub>
 </td>
-<td align="center" width="25%">
-<b>Hubert Hilario</b><br>
+<td align="center" width="20%">
+<b>Hubert Hilario Gomez</b><br>
 <sub>Base y ambiente</sub>
 </td>
-<td align="center" width="25%">
-<b>Marlon Ayala</b><br>
+<td align="center" width="20%">
+<b>Marlon Ayala Veintemilla</b><br>
 <sub>Audio</sub>
 </td>
-<td align="center" width="25%">
-<b>Edward</b><br>
+<td align="center" width="20%">
+<b>Jesus Pezo Ramirez</b>
+</td>
+<td align="center" width="20%">
+<b>Edward Pittman Medina</b><br>
 <sub>Calidad y documentación</sub>
 </td>
 </tr>

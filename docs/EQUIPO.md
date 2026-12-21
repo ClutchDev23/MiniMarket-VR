@@ -7,10 +7,11 @@
 
 | Integrante | Área principal | Aportes en el repositorio |
 |---|---|---|
-| **Abner Gonzales** (`AbnerGA7`) | Juego e interacción | Menú VR y cuarto del menú, manos y agarre, productos, lector, caja registradora, clientes, voz, mostrador, tutorial, README |
-| **Hubert Hilario** | Base del proyecto y ambiente | Migración a Unity 6 y OpenXR, audio 3D, iluminación, escena nocturna y ciclo día/noche, puerta automática, pistola lectora |
-| **Marlon Ayala** | Audio | Música de fondo |
-| **Edward** (`EdwardPM05`) | Calidad y documentación | Módulo `MiniMarket.Logica`, pruebas automáticas, integración continua, análisis y validación, modo PC sin visor |
+| **Abner Gonzales Alcarraz** (`AbnerGA7`) | Juego e interacción | Menú VR y cuarto del menú, manos y agarre, productos, lector, caja registradora, clientes, voz, mostrador, tutorial, README |
+| **Hubert Hilario Gomez** | Base del proyecto y ambiente | Migración a Unity 6 y OpenXR, audio 3D, iluminación, escena nocturna y ciclo día/noche, puerta automática, pistola lectora |
+| **Marlon Ayala Veintemilla** | Audio | Música de fondo |
+| **Jesus Pezo Ramirez** | ⚠️ *por completar* | ⚠️ *Por completar por el equipo: no registra commits* |
+| **Edward Pittman Medina** (`EdwardPM05`) | Calidad y documentación | Módulo `MiniMarket.Logica`, pruebas automáticas, integración continua, análisis y validación, modo PC sin visor, medidor de FPS, informe |
 
 ```bash
 git shortlog -sn --no-merges                  # commits por persona
