@@ -339,7 +339,7 @@ git clone https://github.com/ClutchDev23/MiniMarket-VR.git
 | Plataforma | Cómo |
 |---|---|
 | 🥽 **Meta Quest** | **Tools › Minimarket › Build Quest APK** (IL2CPP + ARM64) |
-| 🖥️ **PC** | **File › Build Profiles › Windows › Build** |
+| 🖥️ **PC** | **Tools › Minimarket › Build PC** (queda en `Builds/PC/CajeroXR.exe`) |
 
 > [!NOTE]
 > En *Build Profiles* el orden de escenas es **Menu**, **MinimarketXR_Full** y **MinimarketXR_Night**.
@@ -404,7 +404,7 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 
 | Qué | Cómo correrlo |
 |---|---|
-| Pruebas en Unity (vuelto, nota, base de datos) | **Window › General › Test Runner › EditMode › Run All** |
+| Pruebas en Unity (vuelto, nota, estadísticas de FPS, base de datos) | **Window › General › Test Runner › EditMode › Run All** |
 | La venta con la caja real y la tienda cargada | **Test Runner › PlayMode › Run All** |
 | Sensibilidad de la nota a sus pesos | `python tools/analisis_sensibilidad.py` |
 | Pruebas de la lógica sin Unity | `dotnet test tools/PruebasLogica` |
@@ -420,8 +420,9 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 |---|---|
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Problema, requisitos, arquitectura, máquina de estados de la venta, modelo de datos y decisiones de diseño |
 | [docs/VALIDACION.md](docs/VALIDACION.md) | Estrategia de pruebas, resultados, limitaciones, impacto, normas y ética |
-| [Informe final](docs/entrega/Informe_CajeroXR.docx) | Informe completo del proyecto |
-| [Presentación](docs/entrega/Exposicion_CajeroXR.pptx) | Diapositivas de la exposición, con notas para quien expone |
+| [Informe final](docs/entrega/Informe_Final_CajeroXR.docx) | Informe completo en formato APA 7 |
+| [Presentación](docs/entrega/Exposicion_Final_CajeroXR.pptx) | Diapositivas según la rúbrica y las sesiones, con notas para quien expone |
+| [Medir FPS](docs/MEDIR_FPS.md) | Cómo medir el rendimiento en Meta Quest y en PC |
 | [docs/EQUIPO.md](docs/EQUIPO.md) | Quién hizo qué, forma de trabajo e integridad académica |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Flujo de ramas, mensajes de commit y validaciones antes de subir |
 | [CREDITOS.md](CREDITOS.md) | Fuente y licencia de los recursos de terceros |

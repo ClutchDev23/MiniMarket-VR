@@ -29,10 +29,10 @@ módulo completo. También hay trabajo que Git no registra (pruebas en el visor,
 
 ## 3. Integridad académica
 
-- **Uso de inteligencia artificial.** Los commits de Edward en la rama `mejoras-rubrica`
-  (documentos, pruebas, módulo de lógica, integración continua y modo PC) se hicieron con
+- **Uso de inteligencia artificial.** Los commits de Edward en las ramas `mejoras-rubrica` e `informe-final`
+  (documentos, pruebas, módulo de lógica, integración continua, modo PC, medidor de FPS, informe y presentación) se hicieron con
   ayuda de Claude Code, un asistente de IA. Se indica en cada commit con `Co-Authored-By`.
-- **Fechas de los commits.** Nueve commits de esa rama llevan como fecha la semana de avance
+- **Fechas de los commits.** Nueve commits de `mejoras-rubrica` llevan como fecha la semana de avance
   a la que corresponden (18 de septiembre al 1 de noviembre de 2026), pero se hicieron el
   **20 de diciembre de 2026**. Cada mensaje dice su fecha real y Git la conserva como fecha
   de *commit*: `git log --format="%h %ad %cd %s" --date=short`.
