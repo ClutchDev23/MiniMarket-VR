@@ -99,5 +99,8 @@ public class ProductoEstante : MonoBehaviour
         pe.bloque = null;
         var r = copia.GetComponent<MeshRenderer>();
         if (r != null) r.enabled = true;
+        // El original pudo estar apagado por ProductosCercanos: la copia tiene que poder agarrarse.
+        var g = copia.GetComponent<XRGrabInteractable>();
+        if (g != null) g.enabled = true;
     }
 }
