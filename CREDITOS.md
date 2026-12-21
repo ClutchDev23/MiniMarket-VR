@@ -23,9 +23,9 @@ MIT (ver [LICENSE](LICENSE)); **los recursos de esta lista conservan su propia l
 |---|---|---|---|
 | Personajes y animaciones de los clientes | `Assets/Clientes` | Mixamo (Adobe) · mixamo.com | Libres de regalías para proyectos personales y comerciales (términos de Adobe); no se redistribuyen como archivos sueltos |
 | Imágenes de billetes y monedas del Sol | `Assets/Resources/Soles` | Banco Central de Reserva del Perú (BCRP) · bcrp.gob.pe | Imágenes públicas del BCRP; se reproducen solo con fines educativos y siempre con la marca **MUESTRA** (revisar las normas del BCRP sobre reproducción de billetes) |
-| Edificio, estantes y mobiliario | `Assets/SuperMarket` | *Supermarket Props 3D Models Collection* (así figura en el README). Lo agregó Abner Gonzales, 10/10/2026. ⚠️ *Falta el enlace y el autor* | ⚠️ *por completar* |
-| Modelos y texturas de productos | `Assets/Productos` | Archivo *Super market Models*, exportado desde Blender. Lo agregó Abner Gonzales, 17/10/2026. ⚠️ *Falta el enlace y el autor* | ⚠️ *por completar* |
-| Pistola lectora de códigos | `Assets/pistolitaLectoraDeCodigoXD` | `base.fbx`, exportado desde Blender 4.3. Lo agregó Hubert Hilario, 19/10/2026. ⚠️ *Falta decir si es propio o descargado* | ⚠️ *por completar* |
+| Edificio, estantes y mobiliario | `Assets/SuperMarket` | *Supermarket Props 3D Models Collection* (así figura en el README). Asset comprado con licencia; lo agregó Abner Gonzales, 10/10/2026. El comprobante de compra no está en el repositorio. | Licencia comercial del asset comprado (documento no disponible en el repositorio) |
+| Modelos y texturas de productos | `Assets/Productos` | Archivo *Super market Models*, exportado desde Blender. Asset comprado; lo agregó Abner Gonzales, 17/10/2026. No se conserva el documento de licencia en el repositorio. | Licencia del asset comprado (documento no disponible) |
+| Pistola lectora de códigos | `Assets/pistolitaLectoraDeCodigoXD` | `base.fbx`, exportado desde Blender 4.3. Es un asset externo (no propio); lo agregó Hubert Hilario, 19/10/2026. No se conserva el enlace ni la licencia. | No disponible en el repositorio |
 | Cuarto del menú (sprites) | `Assets/MenuRoom/Sprites` | Generados por código por el equipo (`Assets/Editor/MenuBuilder.cs`) | MIT |
 
 ## Audio y voz
