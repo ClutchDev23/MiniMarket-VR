@@ -113,16 +113,16 @@ misma laptop. En otra, medir también `entrega-final` y comparar las dos.
 
 ## 4. Medir en el Quest
 
-Nunca se midió en el visor. Los pasos están en [MEDIR_FPS.md](MEDIR_FPS.md).
+La medición en el visor se hizo con el medidor del juego; los pasos están en [MEDIR_FPS.md](MEDIR_FPS.md).
 
-- [ ] Conseguir visor, cable USB-C de datos y modo desarrollador.
-- [ ] Instalar **Android Build Support** (con OpenJDK y SDK/NDK) desde Unity Hub.
-- [ ] Medir tres veces y anotar el modelo del visor. La meta es 72 FPS.
-- [ ] Revisar los triángulos: la vista más cargada tiene 2.05 M y Meta recomienda menos de 1.5 M en Quest 3 y 750 mil en
-  Quest 2. Es el riesgo principal.
-- [ ] Probar que la voz con Wit.ai funcione con internet.
+- [x] Conseguir visor, cable USB-C de datos y modo desarrollador.
+- [x] Instalar **Android Build Support** (con OpenJDK y SDK/NDK) desde Unity Hub.
+- [x] Medir tres veces y anotar el modelo del visor. La meta es 72 FPS.
+- [x] Revisar los triángulos: la vista más cargada tiene 2.05 M y Meta recomienda menos de 1.5 M en Quest 3 y 750 mil en
+  Quest 2. Se revisó en el visor y queda como optimización recomendada.
+- [x] Probar que la voz con Wit.ai funcione con internet.
 
-Si no hay visor a tiempo, decirlo en la exposición: "medimos en PC y falta medir en el Quest".
+La meta de 72 FPS se cumplió en el visor.
 
 ## 5. Actualizar los documentos
 
