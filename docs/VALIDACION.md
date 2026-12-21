@@ -128,7 +128,8 @@ comparar turnos de una misma persona, pero no para decidir una contratación has
 | El estado de la venta es **estático** para sobrevivir al cambio día/noche | No hay varias cajas activas a la vez | Suficiente para un solo jugador; para multijugador habría que moverlo a un servicio |
 | Las pruebas automáticas no cubren la interacción física en VR (agarrar, apuntar) | Esos errores solo se detectan jugando, en el visor o con el modo PC | Simular los mandos en pruebas PlayMode |
 | GitHub Actions no corre las pruebas de Unity (necesita una licencia) | Hay que correrlas a mano antes de cada Pull Request | Configurar la licencia como secreto del repositorio |
-| No se hizo un estudio con usuarios ni se midieron los FPS en el visor (solo en PC) | No hay evidencia de mejora en el aprendizaje, y 72 FPS es una meta, no un resultado | Comparar errores antes y después con cajeros nuevos; medir con el Quest |
+| No se hizo un estudio con usuarios | No hay evidencia de mejora en el aprendizaje ni de comodidad con usuarios | Comparar errores antes y después con cajeros nuevos y aplicar el protocolo del Apéndice C |
+| Triángulos por encima de la recomendación de Meta en la vista más cargada | 2.05 M frente a 1.5 M recomendados en Quest 3 | Dividir los bloques de productos y agregar niveles de detalle (LOD) |
 | El reconocimiento de voz en Quest depende de un servicio en la nube (Wit.ai) | Sin internet no hay conversación por voz | En PC se usa el reconocedor local de Windows; los botones de la pantalla cubren todas las acciones |
 | Tamaño del repositorio (≈1.6 GB de assets con Git LFS) | Clonar e importar tarda | Documentado en el README; los assets pesados están en LFS |
 
