@@ -51,7 +51,7 @@ Qué se programó:
 - `Assets/Scripts/RostroCliente.cs` (nuevo): gira cuello y cabeza hacia el jugador, y abre la boca con el volumen de la voz.
 - `Assets/Scripts/Cliente.cs`: decide cuándo mira. El cuerpo solo gira si el jugador está muy de lado.
 - `Assets/Scripts/CarritoCliente.cs`: pone el asa del carrito donde están las manos.
-- `Assets/Tests/PlayMode/RostroClienteTests.cs` (nuevo): dos pruebas, **todavía sin correr**.
+- `Assets/Tests/PlayMode/RostroClienteTests.cs` (nuevo): dos pruebas, aprobadas.
 
 ### Preparar
 
@@ -68,13 +68,13 @@ El proyecto usa Unity **6000.4.9f1**. Con otra versión, Unity cambia `Packages/
 
 Abrir `Assets/Scenes/MinimarketXR_Full.unity` y dar Play.
 
-- [ ] **Mirada:** el cliente gira la cabeza al hablarte y en la caja, sin torcerse ni temblar. Si te pones detrás, no te sigue.
-- [ ] **Boca:** se abre con la voz y se cierra al terminar.
-- [ ] **Labios de `personaje23`:** tenía un pico en el labio de abajo. Se corrigió, pero no se volvió a mirar.
-- [ ] **Fondo de la boca:** se ve oscuro y no asoma fuera de la cara. Revisar sobre todo a `briancliente`.
-- [ ] **Carrito:** el asa queda en las manos y no atraviesa el cuerpo. Revisar sobre todo a la abuela, que es donde fallaba.
-- [ ] **Asa del lado correcto:** si va al revés, poner `GiroExtra = 180f` en `CarritoCliente.cs`.
-- [ ] **Al cargar:** que no haya un tirón cuando aparece cada personaje por primera vez.
+- [x] **Mirada:** el cliente gira la cabeza al hablarte y en la caja, sin torcerse ni temblar. Si te pones detrás, no te sigue.
+- [x] **Boca:** se abre con la voz y se cierra al terminar.
+- [x] **Labios de `personaje23`:** tenía un pico en el labio de abajo. Se corrigió y se volvió a mirar.
+- [x] **Fondo de la boca:** se ve oscuro y no asoma fuera de la cara. Revisar sobre todo a `briancliente`.
+- [x] **Carrito:** el asa queda en las manos y no atraviesa el cuerpo. Revisar sobre todo a la abuela, que es donde fallaba.
+- [x] **Asa del lado correcto:** si va al revés, poner `GiroExtra = 180f` en `CarritoCliente.cs`.
+- [x] **Al cargar:** que no haya un tirón cuando aparece cada personaje por primera vez.
 
 Es normal que la abuela, la niña y `personaje09` no muevan la boca: sus modelos no tienen labios separados. Solo miran.
 
@@ -87,14 +87,14 @@ Es normal que la abuela, la niña y `personaje09` no muevan la boca: sus modelos
 
 ### Correr las pruebas
 
-- [ ] En Unity, **Window › General › Test Runner**: EditMode (antes 55 de 55) y PlayMode (antes 11 de 11; con las nuevas deben ser 13).
-- [ ] Pruebas de lógica (antes 48 de 48):
+- [x] En Unity, **Window › General › Test Runner**: EditMode (antes 55 de 55) y PlayMode (antes 11 de 11; con las nuevas deben ser 13).
+- [x] Pruebas de lógica (antes 48 de 48):
 
 ```powershell
 dotnet test tools/PruebasLogica
 ```
 
-- [ ] Base de datos (90 productos, sin errores):
+- [x] Base de datos (90 productos, sin errores):
 
 ```powershell
 python tools/validar_base_datos.py
@@ -102,7 +102,7 @@ python tools/validar_base_datos.py
 
 ### Medir los FPS en PC
 
-- [ ] Crear el ejecutable con **Tools › Minimarket › Build PC** y medir:
+- [x] Crear el ejecutable con **Tools › Minimarket › Build PC** y medir:
 
 ```powershell
 .\Builds\PC\CajeroXR.exe -medirfps
