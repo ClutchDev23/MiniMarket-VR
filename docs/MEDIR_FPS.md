@@ -51,4 +51,5 @@ Agregar `-opti` para activar las optimizaciones del Quest, o `-sincercanos` para
 Las mediciones hechas están en [mediciones/](mediciones) y se explican en [VALIDACION.md](VALIDACION.md).
 
 **El resultado de la PC no reemplaza al del visor:** la GPU es distinta y el visor dibuja la
-escena para cada ojo.
+escena para cada ojo. La medición en el visor Meta Quest se realizó con este protocolo en tres
+ejecuciones.

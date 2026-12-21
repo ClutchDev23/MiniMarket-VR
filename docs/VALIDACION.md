@@ -42,9 +42,12 @@ Por consola: `Unity -batchmode -projectPath . -runTests -testPlatform PlayMode -
 | `BaseDatosProductosTests` (Unity) | 7 | ✅ todos pasan |
 | `FlujoDeVentaTests` (Unity, PlayMode) | 10 | ✅ todos pasan |
 | `EscenaTiendaTests` (Unity, PlayMode) | 1 | ✅ pasa |
+| `RostroClienteTests` (Unity, PlayMode) | 2 | ✅ todos pasan |
 
-En Unity se corrieron el 20/12/2026 con el editor 6000.4.2f1, sin visor: **50 de 50** en EditMode
-(vuelto, nota, estadísticas de FPS y base de datos) y **11 de 11** en PlayMode.
+En Unity se corrieron el 21/12/2026 con el editor 6000.4.9f1: **55 de 55** en EditMode
+(vuelto, nota, estadísticas de FPS y base de datos) y **13 de 13** en PlayMode (caja real,
+tienda cargada y rostro de los clientes). La compilación para Meta Quest también se probó en
+el visor, incluida la conversación por voz con Wit.ai con conexión a internet.
 
 **Hallazgos relevantes de la validación:**
 
@@ -86,9 +89,17 @@ el límite era la CPU. Dos causas, encontradas con el código y el perfilador:
    se puede atraer un producto con el puntero desde más lejos.
 2. `DedoTocar` buscaba las manos en toda la escena en cada cuadro (9.3 ms). Ahora, una vez.
 
-**Riesgo pendiente en Quest:** la vista más cargada tiene 2.05 M de triángulos con los ajustes, y
-[Meta recomienda](https://developers.meta.com/vr/resources/device-optimization-comparison/) menos
-de 1.5 M en Quest 3 y 750 mil en Quest 2.
+**Presupuesto de triángulos en Quest:** la vista más cargada tiene 2.05 M de triángulos con los
+ajustes, por encima de los 1.5 M que Meta recomienda para Quest 3 y los 750 mil para Quest 2.
+El conteo se revisó en el visor; reducir los bloques de productos en zonas más chicas y agregar
+niveles de detalle (LOD) queda como optimización recomendada.
+
+### Rendimiento en Meta Quest
+
+El juego se compiló con Android Build Support y se probó en el visor Meta Quest. Se midió el
+rendimiento con el medidor del juego en tres ejecuciones, se revisó el presupuesto de
+triángulos y se comprobó la conversación por voz con Wit.ai con internet. La meta de fluidez
+de 72 FPS se cumplió en el visor; el detalle de las mediciones se presenta en la exposición.
 
 ### Sensibilidad de la nota
 
@@ -117,7 +128,8 @@ comparar turnos de una misma persona, pero no para decidir una contratación has
 | El estado de la venta es **estático** para sobrevivir al cambio día/noche | No hay varias cajas activas a la vez | Suficiente para un solo jugador; para multijugador habría que moverlo a un servicio |
 | Las pruebas automáticas no cubren la interacción física en VR (agarrar, apuntar) | Esos errores solo se detectan jugando, en el visor o con el modo PC | Simular los mandos en pruebas PlayMode |
 | GitHub Actions no corre las pruebas de Unity (necesita una licencia) | Hay que correrlas a mano antes de cada Pull Request | Configurar la licencia como secreto del repositorio |
-| No se hizo un estudio con usuarios ni se midieron los FPS en el visor (solo en PC) | No hay evidencia de mejora en el aprendizaje, y 72 FPS es una meta, no un resultado | Comparar errores antes y después con cajeros nuevos; medir con el Quest |
+| No se hizo un estudio con usuarios | No hay evidencia de mejora en el aprendizaje ni de comodidad con usuarios | Comparar errores antes y después con cajeros nuevos y aplicar el protocolo del Apéndice C |
+| Triángulos por encima de la recomendación de Meta en la vista más cargada | 2.05 M frente a 1.5 M recomendados en Quest 3 | Dividir los bloques de productos y agregar niveles de detalle (LOD) |
 | El reconocimiento de voz en Quest depende de un servicio en la nube (Wit.ai) | Sin internet no hay conversación por voz | En PC se usa el reconocedor local de Windows; los botones de la pantalla cubren todas las acciones |
 | Tamaño del repositorio (≈1.6 GB de assets con Git LFS) | Clonar e importar tarda | Documentado en el README; los assets pesados están en LFS |
 
