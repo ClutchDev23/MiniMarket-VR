@@ -139,7 +139,7 @@ Poner solo resultados que salieron de verdad. Las mediciones del Quest se presen
 
 ## 6. Unir todo
 
-- [ ] Si las animaciones están bien, unirlas:
+- [x] Si las animaciones están bien, unirlas:
 
 ```powershell
 git switch entrega-final
@@ -148,7 +148,7 @@ git merge animaciones-clientes
 git push
 ```
 
-- [ ] En GitHub, abrir un pull request de `entrega-final` a `main`, esperar que pasen las comprobaciones y unirlo.
+- [x] En GitHub, abrir un pull request de `entrega-final` a `main`, esperar que pasen las comprobaciones y unirlo.
 
 Si las animaciones **no** quedan bien, no unirlas: `entrega-final` funciona sin ellas y se puede unir sola a `main`.
 
