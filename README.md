@@ -498,6 +498,7 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 ## 🙏 Créditos
 
 - Modelos 3D de la tienda: *Supermarket Props 3D Models Collection*
+- Música de fondo, efectos de sonido y ambientación: Juan Marlon Ayala Veintemilla
 - Personajes y animaciones: [Mixamo](https://www.mixamo.com)
 - Unity 6 · OpenXR · XR Interaction Toolkit
 
