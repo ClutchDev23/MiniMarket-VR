@@ -35,6 +35,8 @@ public class CarritoCliente : MonoBehaviour
     Quaternion giro = Quaternion.identity;   // del eje largo del carrito al "adelante" del cliente
     Vector3 cestoMin, cestoMax;               // zona del cesto, en local del carrito
 
+    float medioLargo, alcance; Vector3 centroLocal; Transform manoI, manoD;
+
     Rigidbody rb;
     bool rbKinematic;
     RigidbodyInterpolation rbInterp;
@@ -95,6 +97,14 @@ public class CarritoCliente : MonoBehaviour
         var tam = max - min;
         giro = Quaternion.Euler(0f, (tam.x > tam.z ? 90f : 0f) + GiroExtra, 0f);
         var centro = (min + max) * 0.5f;
+        // Del centro al asa, para que el asa quede en las manos (con una distancia fija, a los
+        // personajes de brazos cortos se les metia el carrito en el cuerpo).
+        var ejeLargo = tam.x > tam.z ? new Vector3(tam.x, 0f, 0f) : new Vector3(0f, 0f, tam.z);
+        medioLargo = carrito.TransformVector(ejeLargo).magnitude * 0.5f;
+        centroLocal = new Vector3(centro.x, 0f, centro.z);
+        var anim = quien.GetComponentInChildren<Animator>();
+        if (anim != null && anim.isHuman) { manoI = anim.GetBoneTransform(HumanBodyBones.LeftHand); manoD = anim.GetBoneTransform(HumanBodyBones.RightHand); }
+        alcance = -1f;
         cestoMin = new Vector3(centro.x - tam.x * 0.22f, min.y + tam.y * 0.52f, centro.z - tam.z * 0.22f);
         cestoMax = new Vector3(centro.x + tam.x * 0.22f, min.y + tam.y * 0.60f, centro.z + tam.z * 0.22f);
 
@@ -114,13 +124,24 @@ public class CarritoCliente : MonoBehaviour
         Carrito.rotation = rotCliente * giro;
     }
 
+    /// <summary>Cuanto va el carrito por delante del cliente: donde llegan sus manos mas medio carrito.</summary>
+    float Distancia(Vector3 adelante)
+    {
+        if (manoI == null || manoD == null) return DistanciaDelante;
+        float manos = Vector3.Dot((manoI.position + manoD.position) * 0.5f - cliente.position, adelante);
+        manos = Mathf.Clamp(manos, 0.25f, 0.70f);
+        alcance = alcance < 0f ? manos : Mathf.Lerp(alcance, manos, 1f - Mathf.Exp(-5f * Time.deltaTime));
+        float desvio = Vector3.Dot(Carrito.TransformVector(centroLocal), adelante);   // el pivote no esta en el centro
+        return alcance + medioLargo - desvio;
+    }
+
     void LateUpdate()
     {
         if (!Empujando || Carrito == null || cliente == null) return;
         var adelante = cliente.forward; adelante.y = 0f;
         if (adelante.sqrMagnitude < 0.001f) return;
         adelante.Normalize();
-        var objetivo = cliente.position + adelante * DistanciaDelante;
+        var objetivo = cliente.position + adelante * Distancia(adelante);
         objetivo.y = cliente.position.y + alturaSobreSuelo;
         var rot = Quaternion.LookRotation(adelante, Vector3.up) * giro;
         // Suave, como un carrito de verdad (no gira de golpe).

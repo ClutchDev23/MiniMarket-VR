@@ -58,6 +58,7 @@ public class Cliente : MonoBehaviour
     float altura = 1.8f;
 
     CarritoCliente carrito;
+    RostroCliente rostro;
 
     // ------------------------------------------------------------ personalidad
     public enum Personalidad { Normal, Apurado, Amable, Quejon }
@@ -136,6 +137,8 @@ public class Cliente : MonoBehaviour
         }
         CrearBurbuja();
         CrearVoz();
+        rostro = gameObject.AddComponent<RostroCliente>();
+        rostro.Iniciar(anim, name, voz);
         if (agente.isOnNavMesh) agente.Warp(inicio);
         else GestorClientes.Log(name + ": no quedo sobre el camino en " + inicio);
 
@@ -668,7 +671,8 @@ public class Cliente : MonoBehaviour
         if (hablando && vel < 0.1f && Camera.main != null && agente != null && !agente.hasPath)
         {
             var d = Camera.main.transform.position - transform.position; d.y = 0f;
-            if (d.sqrMagnitude > 0.01f && d.sqrMagnitude < 16f)
+            // La cabeza ya te mira (RostroCliente): el cuerpo solo gira si estas muy de lado.
+            if (d.sqrMagnitude > 0.01f && d.sqrMagnitude < 16f && Vector3.Angle(transform.forward, d) > 40f)
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(d.normalized), Time.deltaTime * 3f);
         }
 
@@ -676,8 +680,19 @@ public class Cliente : MonoBehaviour
         anim.speed = (quiero == "Walking" || quiero == "Empujando") ? Mathf.Clamp(vel / g.Config.velocidadAnimacion, 0.6f, 1.4f) : 1f;
     }
 
+    /// <summary>A quien mira: a ti cuando te habla, cuando lo atiendes o si pasas cerca.</summary>
+    Vector3? PuntoDeMirada()
+    {
+        var cam = Camera.main;
+        if (cam == null || mirando || Time.time < agarrarHasta) return null;   // esta viendo los estantes
+        float d = Vector3.Distance(cam.transform.position, transform.position + Vector3.up * altura);
+        float alcance = EnCaja || hablando ? RostroCliente.DistanciaMirada : 2.5f;
+        return d < alcance ? cam.transform.position : (Vector3?)null;
+    }
+
     void LateUpdate()
     {
+        if (rostro != null) rostro.Actualizar(PuntoDeMirada(), hablando, Time.deltaTime);
         if (burbuja == null) return;
         bool visible = Time.time < burbujaHasta;
         if (burbuja.gameObject.activeSelf != visible) burbuja.gameObject.SetActive(visible);
