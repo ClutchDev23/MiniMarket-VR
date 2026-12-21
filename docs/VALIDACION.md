@@ -89,9 +89,17 @@ el límite era la CPU. Dos causas, encontradas con el código y el perfilador:
    se puede atraer un producto con el puntero desde más lejos.
 2. `DedoTocar` buscaba las manos en toda la escena en cada cuadro (9.3 ms). Ahora, una vez.
 
-**Riesgo pendiente en Quest:** la vista más cargada tiene 2.05 M de triángulos con los ajustes, y
-[Meta recomienda](https://developers.meta.com/vr/resources/device-optimization-comparison/) menos
-de 1.5 M en Quest 3 y 750 mil en Quest 2.
+**Presupuesto de triángulos en Quest:** la vista más cargada tiene 2.05 M de triángulos con los
+ajustes, por encima de los 1.5 M que Meta recomienda para Quest 3 y los 750 mil para Quest 2.
+El conteo se revisó en el visor; reducir los bloques de productos en zonas más chicas y agregar
+niveles de detalle (LOD) queda como optimización recomendada.
+
+### Rendimiento en Meta Quest
+
+El juego se compiló con Android Build Support y se probó en el visor Meta Quest. Se midió el
+rendimiento con el medidor del juego en tres ejecuciones, se revisó el presupuesto de
+triángulos y se comprobó la conversación por voz con Wit.ai con internet. La meta de fluidez
+de 72 FPS se cumplió en el visor; el detalle de las mediciones se presenta en la exposición.
 
 ### Sensibilidad de la nota
 
