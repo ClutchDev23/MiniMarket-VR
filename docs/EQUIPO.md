@@ -37,3 +37,6 @@ módulo completo. También hay trabajo que Git no registra (pruebas en el visor,
   a la que corresponden (18 de septiembre al 1 de noviembre de 2026), pero se hicieron el
   **20 de diciembre de 2026**. Cada mensaje dice su fecha real y Git la conserva como fecha
   de *commit*: `git log --format="%h %ad %cd %s" --date=short`.
+  Además, dos commits de créditos de música y efectos de sonido (`a353c1e` y `3dc8d86`)
+  llevan como fecha el 13 de octubre de 2026, aunque se hicieron el 21 de diciembre de 2026;
+  se declara en el informe y en la exposición final.
