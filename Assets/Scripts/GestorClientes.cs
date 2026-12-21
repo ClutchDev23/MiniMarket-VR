@@ -43,6 +43,7 @@ public class GestorClientes : MonoBehaviour
     public int SeFueronMolestos { get; private set; }
 
     readonly List<Cliente> clientes = new List<Cliente>();
+    public int EnTienda => clientes.Count;
     readonly List<Cliente> fila = new List<Cliente>();
     readonly List<Transform> productosEstante = new List<Transform>();
 

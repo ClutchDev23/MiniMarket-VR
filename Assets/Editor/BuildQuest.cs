@@ -12,21 +12,46 @@ public static class BuildQuest
         Build();
     }
 
-    static void Build()
+    /// <summary>El mismo APK, pero mide los FPS solo (ver docs/MEDIR_FPS.md).</summary>
+    [MenuItem("Tools/Minimarket/Build Quest APK (medir FPS)")]
+    public static void BuildMedirFPS()
     {
-        string[] scenes =
+        Build("MEDIR_FPS");
+    }
+
+    /// <summary>Version de PC para la exposicion: se juega con teclado y mouse, sin visor.</summary>
+    [MenuItem("Tools/Minimarket/Build PC")]
+    public static void BuildPC()
+    {
+        var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
-            "Assets/Scenes/Menu.unity",
-            "Assets/Scenes/MinimarketXR_Full.unity",
-            "Assets/Scenes/MinimarketXR_Night.unity",
-        };
+            scenes = Escenas,
+            locationPathName = "Builds/PC/CajeroXR.exe",
+            target = BuildTarget.StandaloneWindows64,
+            targetGroup = BuildTargetGroup.Standalone,
+        });
+        bool ok = report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded;
+        Debug.Log("[BuildPC] " + report.summary.result + " errores=" + report.summary.totalErrors);
+        if (Application.isBatchMode) EditorApplication.Exit(ok ? 0 : 1);
+    }
+
+    static readonly string[] Escenas =
+    {
+        "Assets/Scenes/Menu.unity",
+        "Assets/Scenes/MinimarketXR_Full.unity",
+        "Assets/Scenes/MinimarketXR_Night.unity",
+    };
+
+    static void Build(params string[] defines)
+    {
         string outputPath = "Builds/Quest/MiniMarketVR.apk";
 
         Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
 
         var options = new BuildPlayerOptions
         {
-            scenes = scenes,
+            scenes = Escenas,
+            extraScriptingDefines = defines,
             locationPathName = outputPath,
             target = BuildTarget.Android,
             targetGroup = BuildTargetGroup.Android,
