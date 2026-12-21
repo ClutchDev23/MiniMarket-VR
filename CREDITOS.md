@@ -4,8 +4,9 @@ Cajero XR usa recursos creados por otras personas. Aquí se citan con su fuente 
 para respetar la integridad académica. El código propio del equipo está bajo la licencia
 MIT (ver [LICENSE](LICENSE)); **los recursos de esta lista conservan su propia licencia**.
 
-> Las filas marcadas con ⚠️ *por completar* deben ser llenadas por quien agregó el recurso
-> (fuente exacta, autor y licencia). Ver el historial con `git log --diff-filter=A -- <carpeta>`.
+> Los recursos comprados o de terceros sin documento de licencia en el repositorio se
+> indican así; no se inventa una licencia. Ver el historial con
+> `git log --diff-filter=A -- <carpeta>`.
 
 ## Motor y paquetes
 
