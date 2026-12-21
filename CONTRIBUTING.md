@@ -31,8 +31,8 @@ dotnet test tools/PruebasLogica          # lógica de vuelto y nota
 python tools/validar_base_datos.py       # base de datos de productos
 ```
 
-En Unity: **Window › General › Test Runner › EditMode › Run All**.
-GitHub Actions corre lo mismo en cada push (pestaña **Actions**).
+En Unity: **Window › General › Test Runner**, pestañas **EditMode** y **PlayMode › Run All**.
+GitHub Actions corre los dos comandos de arriba en cada push (pestaña **Actions**).
 
 ## Reglas del proyecto
 

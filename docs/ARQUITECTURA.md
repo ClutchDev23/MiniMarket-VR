@@ -32,6 +32,7 @@ objetiva de 0 a 20** al final del turno.
 | RF-09 | Progresión por días con dificultad creciente | `Jornada` |
 | RF-10 | Tutorial interactivo y menú de pausa | `Tutorial`, `MenuPausa`, `MainMenu` |
 | RF-11 | Interacción por voz con los clientes | `VozJugador`, `VozWit`, `VocesClientes` |
+| RF-12 | Jugar sin visor, con teclado y mouse, para probar y demostrar | `ModoPC` |
 
 ### 2.2 Requisitos no funcionales
 
@@ -41,7 +42,7 @@ objetiva de 0 a 20** al final del turno.
 | RNF-02 | **Exactitud monetaria:** ningún error de redondeo al cobrar | Todo el dinero se maneja en **céntimos enteros** (`int`), nunca en `float` |
 | RNF-03 | **Comodidad (anti-mareo)** | Giro por saltos de 45°, viñeta al moverse, teletransporte (`Comodidad`) |
 | RNF-04 | **Multiplataforma XR** | Estándar **OpenXR** + XR Interaction Toolkit: el mismo build sirve para Quest y PC VR |
-| RNF-05 | **Mantenibilidad / probabilidad** | Lógica de negocio separada en el ensamblado `MiniMarket.Logica` (sin Unity) con pruebas automáticas |
+| RNF-05 | **Mantenibilidad / facilidad de prueba** | Lógica de negocio separada en el ensamblado `MiniMarket.Logica` (sin Unity) con pruebas automáticas |
 | RNF-06 | **Persistencia del turno** entre escena de día y de noche | Estado de la venta en variables estáticas de `CajaRegistradora` |
 | RNF-07 | **Ética:** dinero de práctica no confundible con dinero real | Billetes y monedas con marca **MUESTRA** y "sin valor · solo práctica" |
 
@@ -53,6 +54,7 @@ objetiva de 0 a 20** al final del turno.
 flowchart TB
     subgraph XR["Entrada XR (OpenXR · XRI · XR Hands)"]
         Mandos["Mandos / manos"]
+        PC["ModoPC<br/>(teclado y mouse, sin visor)"]
         Voz["Micrófono"]
     end
 
@@ -79,6 +81,7 @@ flowchart TB
     end
 
     Mandos --> Lector --> Caja
+    PC --> Lector
     Voz --> VozJ --> Cliente
     Caja --> Vuelto
     Caja --> Eval
@@ -166,6 +169,7 @@ Las reglas se verifican automáticamente con `tools/validar_base_datos.py` y con
 | **OpenXR** + XRI | SDK propietario de Meta | Estándar abierto de Khronos: portable a otros visores |
 | Mallas **combinadas por bloques** | Un `GameObject` por producto con su render | Más de 6 000 productos: sin agrupar, el número de *draw calls* hace inviable el Quest |
 | Base de datos en **JSON** dentro de `Resources` | SQLite / servidor | Sin dependencias, funciona offline en el APK y es editable por cualquiera del equipo |
+| Modo PC con un **interactor real de XRI** (`ManoPC`) | Simular el agarre moviendo objetos a mano | Productos, billetes y lector reciben los mismos eventos que en el visor, así lo que se prueba en la PC es el mismo código |
 | Lógica en ensamblado aparte (`asmdef`) | Todo en `Assembly-CSharp` | Compilación más rápida, dependencias explícitas y pruebas unitarias sin escenas |
 
 ## 6. Dificultad progresiva (`Jornada`)

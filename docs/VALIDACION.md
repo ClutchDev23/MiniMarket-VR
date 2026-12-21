@@ -5,14 +5,15 @@
 
 ## 1. Estrategia de validación
 
-Se combinan cuatro niveles, del más automático al más humano:
+Se combinan cinco niveles, del más automático al más humano:
 
 | Nivel | Qué valida | Herramienta | Cuándo corre |
 |---|---|---|---|
 | **1. Pruebas unitarias** | Cálculo de vuelto y nota del turno | NUnit · `Assets/Tests/EditMode` | En Unity (Test Runner) y en cada push (GitHub Actions) |
 | **2. Validación de datos** | Integridad de la base de productos | `tools/validar_base_datos.py` · `BaseDatosProductosTests` | En cada push y en Unity |
-| **3. Pruebas de integración en el editor** | Venta completa, clientes, balanza, tutorial sin visor | Menú **Tools › Minimarket › … › Pruebas** (guardan fotos en `Logs/`) | Manual, antes de cada build |
-| **4. Prueba de usuario en el visor** | Comodidad, legibilidad, flujo real | Meta Quest | Manual, por build |
+| **3. Pruebas PlayMode** | La `CajaRegistradora` real recorriendo la venta, y la tienda completa cargada | Unity Test Framework · `Assets/Tests/PlayMode` | En Unity, antes de cada Pull Request |
+| **4. Pruebas de integración en el editor** | Venta completa, clientes, balanza, tutorial sin visor | Menú **Tools › Minimarket › … › Pruebas** (guardan fotos en `Logs/`) | Manual, antes de cada build |
+| **5. Prueba de usuario en el visor** | Comodidad, legibilidad, flujo real | Meta Quest | Manual, por build |
 
 ### Cómo reproducir
 
@@ -22,9 +23,13 @@ dotnet test tools/PruebasLogica
 
 # Integridad de la base de datos
 python tools/validar_base_datos.py
+
+# Cuánto cambia la nota si cambian sus pesos
+python tools/analisis_sensibilidad.py
 ```
 
-En Unity: **Window › General › Test Runner › EditMode › Run All**.
+En Unity: **Window › General › Test Runner**, pestañas **EditMode** y **PlayMode › Run All**.
+Por consola: `Unity -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults res.xml`.
 
 ## 2. Resultados
 
@@ -33,7 +38,12 @@ En Unity: **Window › General › Test Runner › EditMode › Run All**.
 | `CalculadoraVueltoTests` | 22 (incluye barrido de **5 000 montos**, S/ 0.10 → S/ 500.00) | ✅ todos pasan |
 | `EvaluadorTurnoTests` | 21 | ✅ todos pasan |
 | `validar_base_datos.py` | 90 productos · 11 categorías | ✅ sin errores |
-| `BaseDatosProductosTests` (Unity) | 7 | mismas reglas que el script |
+| `BaseDatosProductosTests` (Unity) | 7 | ✅ todos pasan |
+| `FlujoDeVentaTests` (Unity, PlayMode) | 10 | ✅ todos pasan |
+| `EscenaTiendaTests` (Unity, PlayMode) | 1 | ✅ pasa |
+
+En Unity se corrieron el 20/12/2026 con el editor 6000.4.2f1, sin visor: **50 de 50** en EditMode
+(vuelto, nota y base de datos) y **11 de 11** en PlayMode.
 
 **Hallazgos relevantes de la validación:**
 
@@ -48,6 +58,29 @@ En Unity: **Window › General › Test Runner › EditMode › Run All**.
    claves ni códigos repetidos, por lo que cada modelo 3D se enlaza a un único precio.
 4. **La nota es determinista:** las mismas fallas dan siempre la misma nota, y los límites de
    la escala (18, 14, 11) se comprueban en ambos lados.
+5. **La caja no se puede saltar pasos.** Con la caja real: el vuelto incorrecto no cierra la
+   venta y descuenta un punto, el dinero insuficiente no avanza, escanear durante el cobro
+   reinicia el pago y, si el cliente se va, su venta se anula.
+6. **Jugar encontró errores que las pruebas de lógica no veían.** Había dos menús de pausa
+   encimados ("Reanudar" cerraba solo uno) y la tecla N saltaba el tutorial y además cambiaba
+   de día a noche. Ambos se corrigieron; `EscenaTiendaTests` vigila que no vuelva el primero.
+
+### Sensibilidad de la nota
+
+Los pesos son un supuesto del equipo. Se cambió cada uno en un punto y se recalculó la
+calificación en 256 turnos (de 0 a 3 fallas de cada tipo):
+
+| Cambio de peso | Turnos que cambian de calificación | Diferencia media de nota |
+|---|---|---|
+| Queja 2 → 1 | 23.4 % | 1.50 |
+| Abandono 3 → 2 | 19.5 % | 1.50 |
+| Error de vuelto 1 → 2 | 17.6 % | 1.44 |
+| Venta lenta 1 → 2 | 17.6 % | 1.44 |
+| Queja 2 → 3 | 14.5 % | 1.42 |
+| Abandono 3 → 4 | 10.2 % | 1.41 |
+
+Un solo punto cambia la calificación de hasta uno de cada cuatro turnos. La nota sirve para
+comparar turnos de una misma persona, pero no para decidir una contratación hasta calibrarla.
 
 ## 3. Análisis crítico: supuestos y limitaciones
 
@@ -57,7 +90,9 @@ En Unity: **Window › General › Test Runner › EditMode › Run All**.
 | Umbral de venta lenta fijo en 120 s | Un pedido muy grande puede penalizar injustamente | Escalar el umbral según la cantidad de artículos |
 | Si un monto no es múltiplo de S/ 0.10, el desglose descarta el resto (redondeo) | Hoy no ocurre (validado), pero un precio mal cargado daría un vuelto imposible | La CI bloquea esos precios; la caja muestra "(redondeo N cts)" |
 | El estado de la venta es **estático** para sobrevivir al cambio día/noche | No hay varias cajas activas a la vez | Suficiente para un solo jugador; para multijugador habría que moverlo a un servicio |
-| Las pruebas automáticas cubren la lógica pura, no la interacción VR | Errores de física o de UI solo se detectan con las pruebas del editor o en el visor | Agregar pruebas PlayMode de la máquina de estados de la caja |
+| Las pruebas automáticas no cubren la interacción física en VR (agarrar, apuntar) | Esos errores solo se detectan jugando, en el visor o con el modo PC | Simular los mandos en pruebas PlayMode |
+| GitHub Actions no corre las pruebas de Unity (necesita una licencia) | Hay que correrlas a mano antes de cada Pull Request | Configurar la licencia como secreto del repositorio |
+| No se hizo un estudio con usuarios ni se midieron los FPS en el visor | No hay evidencia de mejora en el aprendizaje, y 72 FPS es una meta, no un resultado | Comparar errores antes y después con cajeros nuevos; medir con el Quest |
 | El reconocimiento de voz en Quest depende de un servicio en la nube (Wit.ai) | Sin internet no hay conversación por voz | En PC se usa el reconocedor local de Windows; los botones de la pantalla cubren todas las acciones |
 | Tamaño del repositorio (≈1.6 GB de assets con Git LFS) | Clonar e importar tarda | Documentado en el README; los assets pesados están en LFS |
 
