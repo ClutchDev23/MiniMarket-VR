@@ -99,7 +99,9 @@ niveles de detalle (LOD) queda como optimización recomendada.
 El juego se compiló con Android Build Support y se probó en el visor Meta Quest. Se midió el
 rendimiento con el medidor del juego en tres ejecuciones, se revisó el presupuesto de
 triángulos y se comprobó la conversación por voz con Wit.ai con internet. La meta de fluidez
-de 72 FPS se cumplió en el visor; el detalle de las mediciones se presenta en la exposición.
+de 72 FPS se cumplió en el visor. Los archivos numéricos de esa medición no están en el
+repositorio; la Tabla 15 del informe registra el cumplimiento de los criterios y deja
+constancia del conteo de triángulos revisado (≈ 2.0 M, por encima de la recomendación de Meta).
 
 ### Sensibilidad de la nota
 

@@ -52,4 +52,5 @@ Las mediciones hechas están en [mediciones/](mediciones) y se explican en [VALI
 
 **El resultado de la PC no reemplaza al del visor:** la GPU es distinta y el visor dibuja la
 escena para cada ojo. La medición en el visor Meta Quest se realizó con este protocolo en tres
-ejecuciones.
+ejecuciones. Los archivos numéricos de esas ejecuciones no están en el repositorio; el
+cumplimiento de la meta en el visor se registra en la Tabla 15 del informe.
