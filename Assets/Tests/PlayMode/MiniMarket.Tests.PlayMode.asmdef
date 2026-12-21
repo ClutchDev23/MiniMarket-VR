@@ -1,0 +1,21 @@
+{
+    "name": "MiniMarket.Tests.PlayMode",
+    "rootNamespace": "MiniMarket.Tests",
+    "references": [
+        "MiniMarket.Logica",
+        "UnityEngine.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
