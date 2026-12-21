@@ -1,0 +1,12 @@
+Equipo: ASUS TUF Gaming A16 FA607NUG_FA607NUG (ASUSTeK COMPUTER INC.) | NVIDIA GeForce RTX 4050 Laptop GPU | AMD Ryzen 7 7445HS w/ Radeon 740M Graphics 
+Pantalla: 1920x1080 (sin visor)
+OptimizacionQuest: no
+ProductosCercanos: no
+Objetivo: 72.0 Hz (13.9 ms por cuadro)
+Duracion: 60.0 s | cuadros: 2404
+FPS promedio: 40.1
+FPS del 1 % mas lento: 27.1
+Tiempo por cuadro p95: 31.4 ms | p99: 36.9 ms
+Cuadros tarde: 93.80 %
+Triangulos por cuadro: promedio 980505 | maximo 3240101
+Cambios de material (SetPass) por cuadro: promedio 36 | maximo 82

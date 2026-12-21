@@ -38,7 +38,7 @@ objetiva de 0 a 20** al final del turno.
 
 | ID | Requisito | Decisión de diseño |
 |---|---|---|
-| RNF-01 | **Rendimiento:** objetivo de 72 FPS en Meta Quest (standalone, GPU móvil) | URP, `BloqueProductos` combina las mallas de miles de productos por bloques (`CombineInstance`) para dibujarlos en pocas llamadas, `OptimizacionQuest` |
+| RNF-01 | **Rendimiento:** objetivo de 72 FPS en Meta Quest (Meta exige 60 como mínimo) | URP, `BloqueProductos` combina las mallas de miles de productos por bloques (`CombineInstance`) para dibujarlos en pocas llamadas, `OptimizacionQuest`, `ProductosCercanos` (solo se agarra lo que está a menos de 4 m); se comprueba con `MedidorFPS` ([guía](MEDIR_FPS.md)) |
 | RNF-02 | **Exactitud monetaria:** ningún error de redondeo al cobrar | Todo el dinero se maneja en **céntimos enteros** (`int`), nunca en `float` |
 | RNF-03 | **Comodidad (anti-mareo)** | Giro por saltos de 45°, viñeta al moverse, teletransporte (`Comodidad`) |
 | RNF-04 | **Multiplataforma XR** | Estándar **OpenXR** + XR Interaction Toolkit: el mismo build sirve para Quest y PC VR |
