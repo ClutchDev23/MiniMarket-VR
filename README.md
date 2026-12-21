@@ -421,6 +421,7 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Problema, requisitos, arquitectura, máquina de estados de la venta, modelo de datos y decisiones de diseño |
 | [docs/VALIDACION.md](docs/VALIDACION.md) | Estrategia de pruebas, resultados, limitaciones, impacto, normas y ética |
 | [Informe final](docs/entrega/Informe_Final_CajeroXR.docx) | Informe completo en formato APA 7 |
+| [Informe final (PDF)](docs/entrega/Informe_Final_CajeroXR.pdf) | Versión PDF del informe final |
 | [Presentación](docs/entrega/Exposicion_Final_CajeroXR.pptx) | Diapositivas según la rúbrica y las sesiones, con notas para quien expone |
 | [Medir FPS](docs/MEDIR_FPS.md) | Cómo medir el rendimiento en Meta Quest y en PC |
 | [docs/EQUIPO.md](docs/EQUIPO.md) | Quién hizo qué, forma de trabajo e integridad académica |
@@ -472,20 +473,24 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 
 <table>
 <tr>
-<td align="center" width="25%">
-<b>Abner Gonzales</b><br>
+<td align="center" width="20%">
+<b>Abner Gonzales Alcarraz</b><br>
 <sub>Juego e interacción</sub>
 </td>
-<td align="center" width="25%">
-<b>Hubert Hilario</b><br>
+<td align="center" width="20%">
+<b>Hubert Hilario Gomez</b><br>
 <sub>Base y ambiente</sub>
 </td>
-<td align="center" width="25%">
-<b>Marlon Ayala</b><br>
-<sub>Audio</sub>
+<td align="center" width="20%">
+<b>Juan Marlon Ayala Veintemilla</b><br>
+<sub>Ambientación y sonido</sub>
 </td>
-<td align="center" width="25%">
-<b>Edward</b><br>
+<td align="center" width="20%">
+<b>Jesus Pezo Ramirez</b><br>
+<sub>Pruebas del juego</sub>
+</td>
+<td align="center" width="20%">
+<b>Edward Pittman Medina</b><br>
 <sub>Calidad y documentación</sub>
 </td>
 </tr>
@@ -494,6 +499,7 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 ## 🙏 Créditos
 
 - Modelos 3D de la tienda: *Supermarket Props 3D Models Collection*
+- Música de fondo, efectos de sonido y ambientación: Juan Marlon Ayala Veintemilla
 - Personajes y animaciones: [Mixamo](https://www.mixamo.com)
 - Unity 6 · OpenXR · XR Interaction Toolkit
 
