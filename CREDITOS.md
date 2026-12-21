@@ -22,16 +22,17 @@ MIT (ver [LICENSE](LICENSE)); **los recursos de esta lista conservan su propia l
 |---|---|---|---|
 | Personajes y animaciones de los clientes | `Assets/Clientes` | Mixamo (Adobe) · mixamo.com | Libres de regalías para proyectos personales y comerciales (términos de Adobe); no se redistribuyen como archivos sueltos |
 | Imágenes de billetes y monedas del Sol | `Assets/Resources/Soles` | Banco Central de Reserva del Perú (BCRP) · bcrp.gob.pe | Imágenes públicas del BCRP; se reproducen solo con fines educativos y siempre con la marca **MUESTRA** (revisar las normas del BCRP sobre reproducción de billetes) |
-| Edificio, estantes y mobiliario | `Assets/SuperMarket` | ⚠️ *por completar* | ⚠️ *por completar* |
-| Modelos y texturas de productos | `Assets/Productos` | ⚠️ *por completar* | ⚠️ *por completar* |
-| Pistola lectora de códigos | `Assets/pistolitaLectoraDeCodigoXD` | ⚠️ *por completar* | ⚠️ *por completar* |
-| Cuarto del menú | `Assets/MenuRoom` | ⚠️ *por completar* | ⚠️ *por completar* |
+| Edificio, estantes y mobiliario | `Assets/SuperMarket` | *Supermarket Props 3D Models Collection* (así figura en el README). Lo agregó Abner Gonzales, 10/10/2026. ⚠️ *Falta el enlace y el autor* | ⚠️ *por completar* |
+| Modelos y texturas de productos | `Assets/Productos` | Archivo *Super market Models*, exportado desde Blender. Lo agregó Abner Gonzales, 17/10/2026. ⚠️ *Falta el enlace y el autor* | ⚠️ *por completar* |
+| Pistola lectora de códigos | `Assets/pistolitaLectoraDeCodigoXD` | `base.fbx`, exportado desde Blender 4.3. Lo agregó Hubert Hilario, 19/10/2026. ⚠️ *Falta decir si es propio o descargado* | ⚠️ *por completar* |
+| Cuarto del menú (sprites) | `Assets/MenuRoom/Sprites` | Generados por código por el equipo (`Assets/Editor/MenuBuilder.cs`) | MIT |
 
 ## Audio y voz
 
 | Recurso | Carpeta | Fuente | Licencia |
 |---|---|---|---|
-| Música de fondo y efectos | `musica/`, `Assets/Audio` | ⚠️ *por completar* | ⚠️ *por completar* |
+| Música de fondo | `musica/`, `Assets/Audio/Musica_de-Supermercado.mp3` (el mismo archivo) | La agregó Marlon Ayala, 13/10/2026. ⚠️ *Falta el título, el autor y el enlace* | ⚠️ *por completar* |
+| Efectos: bip, heladera y puerta | `Assets/Audio/*.wav` | Los agregó Hubert Hilario, 12/10/2026. ⚠️ *Falta la fuente* | ⚠️ *por completar* |
 | Sonidos procedurales (monedas, cajón, impresora) | `SonidosProcedurales.cs` | Generados por código por el equipo | MIT |
 | Voces de los clientes | `Assets/Resources/Voces` | Grabadas con la voz en español de Windows (*Tools › Minimarket › Clientes › Grabar voces*) | Según los términos de Microsoft para voces del sistema |
 | Reconocimiento de voz en Quest | `VozWit.cs` | Wit.ai (Meta) · wit.ai | Términos de servicio de Wit.ai |
