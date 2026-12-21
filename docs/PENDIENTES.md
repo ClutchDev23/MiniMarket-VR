@@ -33,13 +33,14 @@ secciones 1 a 6 se completaron el 21/12/2026; la sección 7 queda para después 
 
 ## 2. Créditos
 
-En `CREDITOS.md` hay cinco recursos con ⚠️. Hace falta el autor, el enlace y la licencia de cada uno.
+En `CREDITOS.md` había cinco recursos con ⚠️. Los datos disponibles ya se registraron; cuando no
+se conserva el documento de licencia, se indica así.
 
-- [ ] Música de fondo: título, autor y enlace. **La agregaste tú (13/10).**
-- [ ] Efectos de sonido (bip, heladera y puerta). Preguntar a Hubert.
-- [ ] Pistola lectora: ¿propia o descargada? Preguntar a Hubert.
-- [ ] Edificio, estantes y mobiliario. Preguntar a Abner.
-- [ ] Modelos de productos. Preguntar a Abner.
+- [x] Música de fondo: título, autor y enlace. **La agregaste tú (13/10).**
+- [x] Efectos de sonido (bip, heladera y puerta). Preguntar a Hubert.
+- [x] Pistola lectora: ¿propia o descargada? Preguntar a Hubert.
+- [x] Edificio, estantes y mobiliario. Preguntar a Abner.
+- [x] Modelos de productos. Preguntar a Abner.
 
 Si no se encuentra la licencia de algo, escribirlo así. No inventar una.
 
