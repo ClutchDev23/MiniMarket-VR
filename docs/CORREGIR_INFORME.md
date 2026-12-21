@@ -1,8 +1,9 @@
-# Corregir el informe final
+# Corregir el informe final y lo que falta del juego
 
-Guía para Marlon. Archivo que se corrige: `docs/entrega/Informe_Final_CajeroXR.docx`.
+Guía para Marlon. Tiene tres partes: el informe (secciones 1 a 4 y 7), la animación de los carritos (sección 5) y el video (sección 6).
+El informe que se corrige es `docs/entrega/Informe_Final_CajeroXR.docx`.
 
-**Qué se pide:** que el informe esté redactado en párrafos y no como lista de 1, 2, 3, 4, y que el texto quede
+**Qué se pide en el informe:** que el informe esté redactado en párrafos y no como lista de 1, 2, 3, 4, y que el texto quede
 bien alineado en la hoja. Los párrafos ya están escritos abajo: solo hay que copiarlos y pegarlos.
 
 ## Antes de empezar
@@ -148,16 +149,59 @@ Usar solo los números de los archivos. Si no aparecen, escribir en el informe, 
   (créditos de música y sonidos) figuran con fecha 13/10, pero están después de otros del 21/12. Si también llevan una fecha
   asignada, declararlo en **Trabajo colaborativo** y en la lámina "Transparencia".
 
-## 5. Corregir el carrito en la fila
+## 5. Animación de mover los carritos
 
-Al caminar está bien. Cuando el cliente se detiene en la fila, baja las manos, el carrito se le acerca y el cuerpo queda dentro.
+Pedido de Abner. El juego ya tiene una animación de empujar (`Assets/Clientes/Animaciones/NatPush.fbx`), pero no se ve como alguien
+que lleva un carrito.
 
-- [ ] En `Assets/Scripts/CarritoCliente.cs`, función `Distancia`, hacer que el carrito no se acerque al detenerse: conservar la
-  distancia que tenía al caminar y subir el mínimo de `0.25f` a cerca de `0.55f`.
-- [ ] Mirarlo en la tienda con la niña y la abuela, caminando y en la fila. Revisar que no choque con el cliente de adelante.
+| Qué se ve hoy | Cómo debe verse |
+|---|---|
+| El cliente camina muy agachado, como si empujara algo pesado | De pie, apenas inclinado hacia adelante |
+| Las manos van por debajo del asa | Las dos manos sobre el asa |
+| Al detenerse suelta el carrito y queda metido dentro | Sigue detrás del carrito |
+
+**Cambiar la animación**
+
+- [ ] En [Mixamo](https://www.mixamo.com), buscar `cart` o `push` y elegir una en la que la persona camine de pie con los brazos al frente.
+- [ ] Descargarla en **FBX for Unity**, **Without Skin** y, si aparece la opción, con **In Place** marcado.
+- [ ] Reemplazar `NatPush.fbx` con el mismo nombre y sin borrar su `.meta`.
+- [ ] En Unity: **Tools › Minimarket › Clientes › 1 - Configurar personajes y animaciones**.
+
+**Arreglar el carrito al detenerse**
+
+- [ ] En `Assets/Scripts/CarritoCliente.cs`, función `Distancia`: conservar al detenerse la distancia que tenía al caminar y subir el
+  mínimo de `0.25f` a cerca de `0.55f`.
+
+**Revisar**
+
+- [ ] En la tienda, con **Tools › Minimarket › Clientes › 3 - Traer un cliente ahora (prueba)**: caminando, girando y en la fila. Mirar
+  sobre todo a la niña y a la abuela, y que el carrito no choque con el cliente de adelante.
 - [ ] Correr las pruebas de Unity: deben seguir en 13 de 13 (PlayMode) y 55 de 55 (EditMode).
 
-## 6. Exportar el PDF y subir
+Si queda tiempo: las ruedas no giran, porque el carrito es una sola pieza. Habría que separarlas en Blender. No es urgente.
+
+## 6. Video del juego
+
+Pedido de Abner. Todavía no hay ningún video en el proyecto. Sirve como demostración y como respaldo si el juego falla al exponer.
+
+- [ ] Terminar primero la animación del carrito, para que salga en el video.
+- [ ] Grabar de 2 a 3 minutos en horizontal, 1920 × 1080 y con sonido. En el visor se graba con la opción de grabar de la cámara del
+  Quest; en PC, con `Windows + Alt + R`.
+
+| Tiempo | Qué mostrar |
+|---|---|
+| 0:00 – 0:15 | Menú y entrada a la tienda |
+| 0:15 – 0:40 | Clientes caminando y empujando sus carritos |
+| 0:40 – 1:30 | Una venta completa: escanear, cobrar en efectivo y dar el vuelto |
+| 1:30 – 1:50 | El cliente te mira y habla |
+| 1:50 – 2:10 | Pago con tarjeta |
+| 2:10 – 2:30 | Nota final con el consejo |
+
+- [ ] Subirlo a Google Drive o a YouTube como **No listado**, y probar el enlace desde otra cuenta. No subir el video a GitHub: pesa mucho.
+- [ ] Poner el enlace en `README.md` y en el Apéndice D del informe.
+- [ ] Llevar una copia en la laptop y en un USB, por si no hay internet.
+
+## 7. Exportar el PDF y subir
 
 El PDF actual (`Informe_Final_CajeroXR.pdf`) salió mal: todas las hojas dicen "1", faltan márgenes y el índice no coincide. Se
 exportó desde un navegador.
@@ -170,11 +214,11 @@ exportó desde un navegador.
 - [ ] Subir los cambios y abrir un pull request de `entrega-final` a `main`:
 
 ```powershell
-git add docs CREDITOS.md Assets/Scripts/CarritoCliente.cs
+git add docs README.md CREDITOS.md Assets/Scripts/CarritoCliente.cs Assets/Clientes
 ```
 
 ```powershell
-git commit -m "Corrijo la redaccion y el formato del informe final"
+git commit -m "Corrijo el informe y la animacion de los carritos"
 ```
 
 ```powershell
