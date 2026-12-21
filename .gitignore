@@ -130,3 +130,4 @@ UpgradeLog*.htm
 /tools/PruebasLogica/bin/
 /tools/PruebasLogica/obj/
 /resultados/
+!/tools/PruebasLogica/PruebasLogica.csproj

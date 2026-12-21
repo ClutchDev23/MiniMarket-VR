@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Corre las pruebas de la logica pura (MiniMarket.Logica) FUERA de Unity, con .NET y NUnit.
+    Lo usa la integracion continua (GitHub Actions) porque no necesita licencia de Unity.
+    Local:  dotnet test tools/PruebasLogica
+    Las mismas pruebas tambien corren dentro de Unity (Window > General > Test Runner > EditMode).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>disable</Nullable>
+    <!-- permite correrlo con un .NET mas nuevo si no tienes el 8 instalado -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Scripts/Logica/*.cs" />
+    <Compile Include="../../Assets/Tests/EditMode/CalculadoraVueltoTests.cs" />
+    <Compile Include="../../Assets/Tests/EditMode/EvaluadorTurnoTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>
