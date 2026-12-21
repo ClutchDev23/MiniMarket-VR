@@ -42,9 +42,12 @@ Por consola: `Unity -batchmode -projectPath . -runTests -testPlatform PlayMode -
 | `BaseDatosProductosTests` (Unity) | 7 | ✅ todos pasan |
 | `FlujoDeVentaTests` (Unity, PlayMode) | 10 | ✅ todos pasan |
 | `EscenaTiendaTests` (Unity, PlayMode) | 1 | ✅ pasa |
+| `RostroClienteTests` (Unity, PlayMode) | 2 | ✅ todos pasan |
 
-En Unity se corrieron el 20/12/2026 con el editor 6000.4.2f1, sin visor: **50 de 50** en EditMode
-(vuelto, nota, estadísticas de FPS y base de datos) y **11 de 11** en PlayMode.
+En Unity se corrieron el 21/12/2026 con el editor 6000.4.9f1: **55 de 55** en EditMode
+(vuelto, nota, estadísticas de FPS y base de datos) y **13 de 13** en PlayMode (caja real,
+tienda cargada y rostro de los clientes). La compilación para Meta Quest también se probó en
+el visor, incluida la conversación por voz con Wit.ai con conexión a internet.
 
 **Hallazgos relevantes de la validación:**
 
