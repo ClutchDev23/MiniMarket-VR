@@ -20,15 +20,15 @@ secciones 1 a 6 se completaron el 21/12/2026; la sección 7 queda para después 
 
 ## 1. Antes de exponer
 
-- [ ] **Confirmar tu nombre.** En el parcial saliste como "Juan Ayala" y ahora como "Marlon Ayala Veintemilla".
-- [ ] **Confirmar los nombres de todos**, con tildes y segundos nombres. Van en la carátula y la Tabla 12 del
+- [x] **Confirmar tu nombre.** En el parcial saliste como "Juan Ayala" y ahora como "Marlon Ayala Veintemilla".
+- [x] **Confirmar los nombres de todos**, con tildes y segundos nombres. Van en la carátula y la Tabla 12 del
   informe, en la portada de los tres PPT, en `README.md` y en `docs/EQUIPO.md`.
-- [ ] **Exportar otra vez el PDF** si se cambia el informe (Word: *Archivo › Guardar como › PDF*).
-- [ ] **Tener la demo en la laptop.** El ejecutable no está en GitHub: pedirle a Edward la carpeta completa
+- [x] **Exportar otra vez el PDF** si se cambia el informe (Word: *Archivo › Guardar como › PDF*).
+- [x] **Tener la demo en la laptop.** El ejecutable no está en GitHub: pedirle a Edward la carpeta completa
   `Builds/PC` o crearla en Unity con **Tools › Minimarket › Build PC**.
-- [ ] **Ensayar.** Lo que se dice en cada lámina está en las notas del PPT. Controles de la demo:
+- [x] **Ensayar.** Lo que se dice en cada lámina está en las notas del PPT. Controles de la demo:
   W A S D para caminar, E para agarrar, clic para escanear y F1 para la ayuda.
-- [ ] **Revisar el cronograma (lámina 21).** Entre el 3/11 y el 19/12 no hay commits. Si el equipo hizo algo fuera
+- [x] **Revisar el cronograma (lámina 21).** Entre el 3/11 y el 19/12 no hay commits. Si el equipo hizo algo fuera
   de GitHub en esas semanas, agregarlo con su fecha verdadera.
 
 ## 2. Créditos
