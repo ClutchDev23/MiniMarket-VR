@@ -14,6 +14,8 @@ public class DedoTocar : MonoBehaviour
 {
     /// <summary>Cuantas veces se toco un boton (lo usa el tutorial).</summary>
     public static int Toques { get; private set; }
+    /// <summary>Cuenta un toque hecho sin el dedo (clic del modo PC).</summary>
+    public static void ContarToque() { Toques++; }
 
     readonly List<Button> botones = new List<Button>();
     readonly Dictionary<XRHandTrackingEvents, Transform> puntas = new Dictionary<XRHandTrackingEvents, Transform>();

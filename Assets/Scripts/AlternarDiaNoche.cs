@@ -93,7 +93,8 @@ public class AlternarDiaNoche : MonoBehaviour
         bool forzar = false;
 #if ENABLE_INPUT_SYSTEM
         var kb = UnityEngine.InputSystem.Keyboard.current;
-        if (kb != null && kb.nKey.wasPressedThisFrame)
+        // Durante el tutorial la N salta el paso: no debe cambiar tambien de escena.
+        if (kb != null && kb.nKey.wasPressedThisFrame && !Tutorial.Activo)
             forzar = true;
 #else
         if (Input.GetKeyDown(KeyCode.N))
