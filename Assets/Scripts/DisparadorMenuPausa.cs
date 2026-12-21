@@ -149,7 +149,7 @@ public class DisparadorMenuPausa : MonoBehaviour
 
         bool abrir = false;
 
-        if (usarTeclaEscape && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (usarTeclaEscape && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && menuPausa.FrameCambio != Time.frameCount)
             abrir = true;
 
         if (!abrir)
