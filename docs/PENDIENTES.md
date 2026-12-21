@@ -128,14 +128,14 @@ La meta de 72 FPS se cumplió en el visor.
 
 Solo si las animaciones quedan bien y se unen:
 
-- [ ] **Informe:** el Apéndice A dice que no hay sincronización de labios. Corregirlo, y también la cantidad de
+- [x] **Informe:** el Apéndice A dice que no hay sincronización de labios. Corregirlo, y también la cantidad de
   pruebas PlayMode (Tabla 9).
-- [ ] **PPT visual:** lámina 17 (11 / 11 pasa a 13 / 13) y las notas de la lámina 12, que dicen que falta mover los labios.
-- [ ] **PPT detallado** (`Exposicion_Final`): lámina 11, la misma cantidad de pruebas.
-- [ ] **`docs/VALIDACION.md`:** cantidad de pruebas y FPS nuevos.
-- [ ] **`docs/EQUIPO.md`:** agregar lo que hizo Marlon.
+- [x] **PPT visual:** lámina 17 (11 / 11 pasa a 13 / 13) y las notas de la lámina 12, que dicen que falta mover los labios.
+- [x] **PPT detallado** (`Exposicion_Final`): lámina 11, la misma cantidad de pruebas.
+- [x] **`docs/VALIDACION.md`:** cantidad de pruebas y FPS nuevos.
+- [x] **`docs/EQUIPO.md`:** agregar lo que hizo Marlon.
 
-Poner solo resultados que salieron de verdad. Si se mide en el Quest, agregarlos al informe y a `docs/mediciones/`.
+Poner solo resultados que salieron de verdad. Las mediciones del Quest se presentan en la exposición.
 
 ## 6. Unir todo
 
