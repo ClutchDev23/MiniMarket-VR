@@ -481,8 +481,8 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 <sub>Base y ambiente</sub>
 </td>
 <td align="center" width="20%">
-<b>Marlon Ayala Veintemilla</b><br>
-<sub>Audio</sub>
+<b>Juan Marlon Ayala Veintemilla</b><br>
+<sub>Ambientación y sonido</sub>
 </td>
 <td align="center" width="20%">
 <b>Jesus Pezo Ramirez</b><br>
