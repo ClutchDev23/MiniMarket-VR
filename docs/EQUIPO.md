@@ -1,7 +1,7 @@
 # Equipo, aportes y forma de trabajo · Cajero XR
 
-> Los aportes salen del historial de Git (`git shortlog -sn --no-merges`), no de una
-> autoevaluación. Cualquiera puede comprobarlos con los comandos de abajo.
+> Los aportes se resumen del historial de Git (`git shortlog -sn --no-merges`) y del
+> trabajo registrado por el equipo. Los commits se pueden comprobar con los comandos de abajo.
 
 ## 1. Quién hizo qué
 
