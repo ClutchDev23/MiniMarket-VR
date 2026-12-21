@@ -87,6 +87,8 @@ public class Tutorial : MonoBehaviour
     int toquesInicio;
     float listoDesde;
     LectorCodigos lectorSuscrito;
+    LectorCodigos[] lectores;   // se buscan una vez: recorrer la tienda en cada cuadro cuesta ~9 ms
+    MenuPausa menuPausa;
 
     // --------------------------------------------------------------- visual
     Transform raiz, mandoIzq, mandoDer, flecha;
@@ -290,13 +292,15 @@ public class Tutorial : MonoBehaviour
                 var c = caja.Mostrador.position - cam.transform.position; c.y = 0f;
                 return c.magnitude < 2.2f;
             case "AGARRAR":
-                foreach (var l in FindObjectsByType<LectorCodigos>(FindObjectsSortMode.None))
-                    if (l.grab != null && l.grab.isSelected) return true;
+                if (lectores == null || lectores.Length == 0) lectores = FindObjectsByType<LectorCodigos>();
+                foreach (var l in lectores)
+                    if (l != null && l.grab != null && l.grab.isSelected) return true;
                 return false;
             case "ESCANEAR":
                 return escaneado;
             case "MENÚ DE PAUSA":
-                var menu = FindAnyObjectByType<MenuPausa>();
+                if (menuPausa == null) menuPausa = FindAnyObjectByType<MenuPausa>();
+                var menu = menuPausa;
                 if (menu == null) return true;
                 if (menu.estaAbierto) pausaAbierta = true;
                 return pausaAbierta && !menu.estaAbierto;

@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 /// <summary>
 /// OPTIMIZACION PARA QUEST (la tienda tiene ~1.6 M triangulos).
-/// En el Quest (Android) y tambien en el editor si PlayerPrefs "optiPC" = 1:
+/// En el Quest (Android) y tambien en la PC si PlayerPrefs "optiPC" = 1 o con el argumento -opti:
 ///   1. Culling por distancia: los objetos chicos (productos, cajitas, decoracion)
 ///      se dejan de dibujar lejos del jugador; los muebles grandes, un poco mas lejos.
 ///      Se revisa por tandas (unos cientos por frame), asi no cuesta CPU.
@@ -35,7 +35,8 @@ public class OptimizacionQuest : MonoBehaviour
 
     static void Asegurar(UnityEngine.SceneManagement.Scene e)
     {
-        bool activo = Application.platform == RuntimePlatform.Android || PlayerPrefs.GetInt("optiPC", 0) == 1;
+        bool activo = Application.platform == RuntimePlatform.Android || PlayerPrefs.GetInt("optiPC", 0) == 1
+                      || System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-opti") >= 0;
         if (!activo || !e.IsValid() || !e.name.StartsWith("MinimarketXR") || FindAnyObjectByType<OptimizacionQuest>() != null) return;
         var go = new GameObject("Optimizacion Quest");
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, e);

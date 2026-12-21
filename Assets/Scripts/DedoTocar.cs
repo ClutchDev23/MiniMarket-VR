@@ -19,7 +19,8 @@ public class DedoTocar : MonoBehaviour
 
     readonly List<Button> botones = new List<Button>();
     readonly Dictionary<XRHandTrackingEvents, Transform> puntas = new Dictionary<XRHandTrackingEvents, Transform>();
-    float buscarEn, proximoToque;
+    XRHandTrackingEvents[] manos = new XRHandTrackingEvents[0];
+    float buscarEn, buscarManosEn, proximoToque;
     readonly Vector3[] esquinas = new Vector3[4];
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -55,17 +56,26 @@ public class DedoTocar : MonoBehaviour
         if (Time.time > buscarEn)
         {
             botones.Clear();
-            foreach (var b in FindObjectsByType<Button>(FindObjectsSortMode.None))
+            // La lista que ya lleva la UI: no hay que recorrer toda la escena.
+            foreach (var s in Selectable.allSelectablesArray)
             {
+                if (!(s is Button b)) continue;
                 var cv = b.GetComponentInParent<Canvas>();
                 if (cv != null && cv.renderMode == RenderMode.WorldSpace) botones.Add(b);
             }
             buscarEn = Time.time + 1f;
         }
         if (Time.time < proximoToque) return;
-        foreach (var e in FindObjectsByType<XRHandTrackingEvents>(FindObjectsSortMode.None))
+        // Buscar en toda la tienda tarda ~9 ms (mas de medio cuadro a 72 FPS): se hace una
+        // vez, y solo se repite si no hay manos o se destruyeron.
+        if ((manos.Length == 0 || manos[0] == null) && Time.time > buscarManosEn)
         {
-            if (!e.isActiveAndEnabled || !e.handIsTracked) continue;
+            manos = FindObjectsByType<XRHandTrackingEvents>(FindObjectsInactive.Include);
+            buscarManosEn = Time.time + 5f;
+        }
+        foreach (var e in manos)
+        {
+            if (e == null || !e.isActiveAndEnabled || !e.handIsTracked) continue;
             bool izq = e.handedness == Handedness.Left;
             if (Eje(izq, "trigger") < 0.5f || Eje(izq, "grip") > 0.5f) continue;
             if (!puntas.TryGetValue(e, out var punta) || punta == null)

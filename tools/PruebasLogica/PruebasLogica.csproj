@@ -17,6 +17,7 @@
     <Compile Include="../../Assets/Scripts/Logica/*.cs" />
     <Compile Include="../../Assets/Tests/EditMode/CalculadoraVueltoTests.cs" />
     <Compile Include="../../Assets/Tests/EditMode/EvaluadorTurnoTests.cs" />
+    <Compile Include="../../Assets/Tests/EditMode/EstadisticasFPSTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />

@@ -493,8 +493,9 @@ public class AvatarJugador : MonoBehaviour
         if (Time.time > buscarBotonesEn)
         {
             botones.Clear();
-            foreach (var b in FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None))
+            foreach (var s in UnityEngine.UI.Selectable.allSelectablesArray)
             {
+                if (!(s is UnityEngine.UI.Button b)) continue;
                 var cv = b.GetComponentInParent<Canvas>();
                 if (cv != null && cv.renderMode == RenderMode.WorldSpace) botones.Add(b);
             }

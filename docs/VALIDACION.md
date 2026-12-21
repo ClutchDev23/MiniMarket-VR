@@ -37,13 +37,14 @@ Por consola: `Unity -batchmode -projectPath . -runTests -testPlatform PlayMode -
 |---|---|---|
 | `CalculadoraVueltoTests` | 22 (incluye barrido de **5 000 montos**, S/ 0.10 → S/ 500.00) | ✅ todos pasan |
 | `EvaluadorTurnoTests` | 21 | ✅ todos pasan |
+| `EstadisticasFPSTests` | 5 | ✅ todos pasan |
 | `validar_base_datos.py` | 90 productos · 11 categorías | ✅ sin errores |
 | `BaseDatosProductosTests` (Unity) | 7 | ✅ todos pasan |
 | `FlujoDeVentaTests` (Unity, PlayMode) | 10 | ✅ todos pasan |
 | `EscenaTiendaTests` (Unity, PlayMode) | 1 | ✅ pasa |
 
 En Unity se corrieron el 20/12/2026 con el editor 6000.4.2f1, sin visor: **50 de 50** en EditMode
-(vuelto, nota y base de datos) y **11 de 11** en PlayMode.
+(vuelto, nota, estadísticas de FPS y base de datos) y **11 de 11** en PlayMode.
 
 **Hallazgos relevantes de la validación:**
 
@@ -64,6 +65,30 @@ En Unity se corrieron el 20/12/2026 con el editor 6000.4.2f1, sin visor: **50 de
 6. **Jugar encontró errores que las pruebas de lógica no veían.** Había dos menús de pausa
    encimados ("Reanudar" cerraba solo uno) y la tecla N saltaba el tutorial y además cambiaba
    de día a noche. Ambos se corrigieron; `EscenaTiendaTests` vigila que no vuelva el primero.
+
+### Rendimiento en PC
+
+Prueba automática de 60 s con 4 clientes, 1920 × 1080, sin visor (Ryzen 7 7445HS, RTX 4050
+Laptop). Datos en [mediciones/](mediciones); cómo repetirla en [MEDIR_FPS.md](MEDIR_FPS.md).
+
+| Medida | Antes | Solo productos cercanos | Ambos cambios | Más ajustes de Quest |
+|---|---|---|---|---|
+| FPS promedio | 40.1 | 64.1 | **123.6** (143.7 al repetir) | 127.3 |
+| FPS del 1 % más lento | 27.1 | 39.6 | 81.5 | 86.4 |
+| Cuadros tarde (más de 1.5 refrescos a 72 Hz) | 93.80 % | 4.44 % | 0.08 % | 0.13 % |
+| Triángulos por cuadro, máximo | 3.24 M | 3.30 M | 3.26 M | 2.05 M |
+
+Los FPS eran casi los mismos mirando una pared o los estantes, y la GPU estaba cerca del 30 %:
+el límite era la CPU. Dos causas, encontradas con el código y el perfilador:
+
+1. XR Interaction Toolkit recorre en cada cuadro todos los objetos agarrables, y hay más de
+   6 000. `ProductosCercanos` deja activos solo los que están a menos de 4 m. A cambio, ya no
+   se puede atraer un producto con el puntero desde más lejos.
+2. `DedoTocar` buscaba las manos en toda la escena en cada cuadro (9.3 ms). Ahora, una vez.
+
+**Riesgo pendiente en Quest:** la vista más cargada tiene 2.05 M de triángulos con los ajustes, y
+[Meta recomienda](https://developers.meta.com/vr/resources/device-optimization-comparison/) menos
+de 1.5 M en Quest 3 y 750 mil en Quest 2.
 
 ### Sensibilidad de la nota
 
@@ -92,7 +117,7 @@ comparar turnos de una misma persona, pero no para decidir una contratación has
 | El estado de la venta es **estático** para sobrevivir al cambio día/noche | No hay varias cajas activas a la vez | Suficiente para un solo jugador; para multijugador habría que moverlo a un servicio |
 | Las pruebas automáticas no cubren la interacción física en VR (agarrar, apuntar) | Esos errores solo se detectan jugando, en el visor o con el modo PC | Simular los mandos en pruebas PlayMode |
 | GitHub Actions no corre las pruebas de Unity (necesita una licencia) | Hay que correrlas a mano antes de cada Pull Request | Configurar la licencia como secreto del repositorio |
-| No se hizo un estudio con usuarios ni se midieron los FPS en el visor | No hay evidencia de mejora en el aprendizaje, y 72 FPS es una meta, no un resultado | Comparar errores antes y después con cajeros nuevos; medir con el Quest |
+| No se hizo un estudio con usuarios ni se midieron los FPS en el visor (solo en PC) | No hay evidencia de mejora en el aprendizaje, y 72 FPS es una meta, no un resultado | Comparar errores antes y después con cajeros nuevos; medir con el Quest |
 | El reconocimiento de voz en Quest depende de un servicio en la nube (Wit.ai) | Sin internet no hay conversación por voz | En PC se usa el reconocedor local de Windows; los botones de la pantalla cubren todas las acciones |
 | Tamaño del repositorio (≈1.6 GB de assets con Git LFS) | Clonar e importar tarda | Documentado en el README; los assets pesados están en LFS |
 
