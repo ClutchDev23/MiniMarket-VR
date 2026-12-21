@@ -170,7 +170,7 @@ public class Tutorial : MonoBehaviour
         hechoHasta = 0f;
         tPaso.text = "TUTORIAL  ·  PASO " + (indice + 1) + " DE " + pasos.Count;
         tTitulo.text = p.titulo;
-        tTexto.text = p.texto;
+        tTexto.text = ModoPC.Activo ? TextoPC(p) : p.texto;
         tPie.text = "N: saltar paso (PC)";
         fondoTitulo.color = Naranja;
 
@@ -189,8 +189,24 @@ public class Tutorial : MonoBehaviour
             if (lectorSuscrito != null) lectorSuscrito.ProductoEscaneado += AlEscanear;
         }
         if (flecha != null) flecha.gameObject.SetActive(p.titulo == "VE A LA CAJA");
-        mandoIzq.gameObject.SetActive(p.izq);
-        mandoDer.gameObject.SetActive(p.der);
+        mandoIzq.gameObject.SetActive(p.izq && !ModoPC.Activo);
+        mandoDer.gameObject.SetActive(p.der && !ModoPC.Activo);
+    }
+
+    /// <summary>Lo mismo que pide el paso, pero con teclado y mouse (sin visor).</summary>
+    static string TextoPC(Paso p)
+    {
+        switch (p.titulo)
+        {
+            case "BIENVENIDO A CAJERO XR": return "Te enseño los controles en 1 minuto.\nHaz <b>CLIC</b> para empezar.";
+            case "CAMINAR": return "Camina unos pasos con <b>W A S D</b>.\nCon <b>SHIFT</b> vas más rápido.";
+            case "GIRAR": return "Mueve el <b>MOUSE</b> a los lados para girar.";
+            case "AGARRAR": return "Apunta con el punto blanco a la <b>PISTOLA LECTORA</b> y pulsa <b>E</b> para agarrarla.\nAsí agarras todo. Con <b>E</b> otra vez lo sueltas donde apuntas.";
+            case "ESCANEAR": return "Con la pistola en la mano, apunta a un producto y haz <b>CLIC</b>.";
+            case "MENÚ DE PAUSA": return "Pulsa <b>ESCAPE</b> para abrir la pausa.\nPúlsalo otra vez para cerrarla.";
+            case "TOCAR LA PANTALLA": return "Apunta a un botón de la pantalla de la caja y haz <b>CLIC</b> (así cobras).";
+            default: return p.texto;
+        }
     }
 
     void Hecho()
@@ -209,7 +225,7 @@ public class Tutorial : MonoBehaviour
         PlayerPrefs.Save();
         tPaso.text = "TUTORIAL COMPLETO";
         tTitulo.text = "¡LISTO PARA ATENDER!";
-        tTexto.text = "Los clientes entran cuando tú digas.\nAprieta el <b>GATILLO</b> para <b>COMENZAR EL TURNO</b>.";
+        tTexto.text = "Los clientes entran cuando tú digas.\n" + (ModoPC.Activo ? "Haz <b>CLIC</b>" : "Aprieta el <b>GATILLO</b>") + " para <b>COMENZAR EL TURNO</b>.";
         tPie.text = "Tip: a los clientes les puedes hablar (\"hola\", \"¿cómo va a pagar?\").  Espacio: comenzar (PC)";
         listoDesde = Time.unscaledTime;
         barra.fillAmount = 1f;
@@ -292,6 +308,7 @@ public class Tutorial : MonoBehaviour
 
     static bool GatilloApretado()
     {
+        if (ModoPC.Activo && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) return true;
         foreach (var dev in InputSystem.devices)
         {
             if (!(dev is UnityEngine.InputSystem.XR.XRController)) continue;

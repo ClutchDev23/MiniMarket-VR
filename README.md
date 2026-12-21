@@ -18,6 +18,7 @@ y atiende a clientes que hacen fila, pagan y se quejan si te equivocas.
 ![PC](https://img.shields.io/badge/PC-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![OpenXR](https://img.shields.io/badge/OpenXR-1.16.1-5586A4?style=for-the-badge)
 ![Licencia](https://img.shields.io/badge/Licencia-MIT-22C55E?style=for-the-badge)
+[![Validacion](https://github.com/ClutchDev23/MiniMarket-VR/actions/workflows/validacion.yml/badge.svg)](https://github.com/ClutchDev23/MiniMarket-VR/actions/workflows/validacion.yml)
 
 <br>
 
@@ -28,6 +29,8 @@ y atiende a clientes que hacen fila, pagan y se quejan si te equivocas.
 [**Controles**](#-controles) &nbsp;·&nbsp;
 [**Instalación**](#-instalación) &nbsp;·&nbsp;
 [**Herramientas**](#-herramientas-del-editor) &nbsp;·&nbsp;
+[**Pruebas**](#-pruebas-y-validación) &nbsp;·&nbsp;
+[**Documentación**](#-documentación) &nbsp;·&nbsp;
 [**Roadmap**](#-roadmap)
 
 </div>
@@ -236,6 +239,22 @@ flowchart LR
 | **Pausa** | Botón **☰** (mando izquierdo) o **B** · **Escape** en PC | — |
 | **Hablar a un cliente** | Di una frase corta: *"hola"*, *"¿cómo va a pagar?"*, *"¿algo más?"*, *"gracias"*. En PC / Link basta con decirla; en el Quest solo, **mantén el stick izquierdo** mientras hablas (Wit.ai) | Mantén **V** y habla (con Wit.ai) |
 
+### ⌨️ Sin visor (PC)
+
+Si no hay un visor conectado, la tienda se juega con teclado y mouse. Sirve para probar cambios o mostrar el proyecto en una laptop; en el Quest no cambia nada.
+
+| Acción | Tecla |
+|---|---|
+| **Empezar** | Clic dentro del juego |
+| **Caminar** | **W A S D** (con **Shift**, más rápido) |
+| **Mirar y girar** | Mouse |
+| **Agarrar / soltar** | **E**, apuntando con el punto blanco |
+| **Escanear** | Con la pistola en la mano, clic sobre el producto |
+| **Tocar la pantalla** | Clic sobre el botón |
+| **Pausa** | **Escape** |
+| **Saltar un paso del tutorial** | **N** |
+| **Mostrar u ocultar la ayuda** | **F1** |
+
 
 <br>
 
@@ -258,12 +277,16 @@ MiniMarket-VR/
 ├─ Assets/
 │  ├─ Scenes/          Menu · MinimarketXR_Full (día) · MinimarketXR_Night (noche)
 │  ├─ Scripts/         Caja, clientes, base de datos, lector, menú, locomoción…
+│  │  └─ Logica/       Vuelto y nota del turno en C# puro (MiniMarket.Logica)
+│  ├─ Tests/EditMode/  Pruebas NUnit de la lógica y de la base de datos
 │  ├─ Editor/          Herramientas de Tools › Minimarket
 │  ├─ Resources/       BaseDatosProductos.json · ConfigClientes.asset
 │  ├─ Clientes/        Personajes, animaciones, Animator y camino horneado
 │  ├─ Productos/       Modelos y texturas de los productos
 │  └─ SuperMarket/     Edificio, estantes y mobiliario
-├─ docs/img/           Capturas del README
+├─ docs/              Arquitectura, validación y capturas del README
+├─ tools/             Validador de la base de datos y pruebas fuera de Unity
+├─ .github/workflows/ Integración continua (GitHub Actions)
 ├─ Packages/           Dependencias
 └─ ProjectSettings/    Ajustes del proyecto
 ```
@@ -290,6 +313,7 @@ MiniMarket-VR/
 | `VocesClientes` · `VozJugador` · `VozWit` | Voces de los clientes y reconocimiento de voz del jugador (Windows o Wit.ai en el Quest) |
 | `Haptica` · `SonidosProcedurales` | Vibración de los mandos y sonidos hechos por código |
 | `ArmSwingLocomotion` | Caminar moviendo los brazos |
+| `CalculadoraVuelto` · `EvaluadorTurno` | Lógica pura (sin Unity) del vuelto exacto y de la nota 0–20, con pruebas automáticas |
 
 </details>
 
@@ -374,11 +398,43 @@ En `Assets/Resources/ConfigClientes.asset` puedes cambiar cuántos clientes entr
 
 <br>
 
+## 🧪 Pruebas y validación
+
+La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en el ensamblado **`MiniMarket.Logica`** y tiene pruebas automáticas. La base de datos de productos también se valida.
+
+| Qué | Cómo correrlo |
+|---|---|
+| Pruebas en Unity (vuelto, nota, base de datos) | **Window › General › Test Runner › EditMode › Run All** |
+| La venta con la caja real y la tienda cargada | **Test Runner › PlayMode › Run All** |
+| Sensibilidad de la nota a sus pesos | `python tools/analisis_sensibilidad.py` |
+| Pruebas de la lógica sin Unity | `dotnet test tools/PruebasLogica` |
+| Base de datos de productos | `python tools/validar_base_datos.py` |
+| Integración continua | GitHub Actions corre la base de datos y la lógica en cada push |
+
+> [!NOTE]
+> Se comprueban los 5 000 montos de vuelto de S/ 0.10 a S/ 500 y que la sugerencia del botón **Ayuda** siempre use la menor cantidad de billetes y monedas. Detalles y resultados en [docs/VALIDACION.md](docs/VALIDACION.md).
+
+## 📚 Documentación
+
+| Documento | Contenido |
+|---|---|
+| [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Problema, requisitos, arquitectura, máquina de estados de la venta, modelo de datos y decisiones de diseño |
+| [docs/VALIDACION.md](docs/VALIDACION.md) | Estrategia de pruebas, resultados, limitaciones, impacto, normas y ética |
+| [Informe final](docs/entrega/Informe_CajeroXR.docx) | Informe completo del proyecto |
+| [Presentación](docs/entrega/Exposicion_CajeroXR.pptx) | Diapositivas de la exposición, con notas para quien expone |
+| [docs/EQUIPO.md](docs/EQUIPO.md) | Quién hizo qué, forma de trabajo e integridad académica |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Flujo de ramas, mensajes de commit y validaciones antes de subir |
+| [CREDITOS.md](CREDITOS.md) | Fuente y licencia de los recursos de terceros |
+| [LICENSE](LICENSE) | Licencia MIT del código del equipo |
+
+<br>
+
 ## 🗺️ Roadmap
 
 **✅ Listo**
 
 - [x] Menú VR y cuarto del menú
+- [x] Modo PC con teclado y mouse, sin visor
 - [x] Locomoción con joystick y moviendo los brazos
 - [x] Ciclo de día y noche
 - [x] Base de datos de productos con precios
@@ -415,13 +471,21 @@ En `Assets/Resources/ConfigClientes.asset` puedes cambiar cuántos clientes entr
 
 <table>
 <tr>
-<td align="center" width="50%">
+<td align="center" width="25%">
 <b>Abner Gonzales</b><br>
-<sub>Desarrollo</sub>
+<sub>Juego e interacción</sub>
 </td>
-<td align="center" width="50%">
+<td align="center" width="25%">
 <b>Hubert Hilario</b><br>
-<sub>Desarrollo</sub>
+<sub>Base y ambiente</sub>
+</td>
+<td align="center" width="25%">
+<b>Marlon Ayala</b><br>
+<sub>Audio</sub>
+</td>
+<td align="center" width="25%">
+<b>Edward</b><br>
+<sub>Calidad y documentación</sub>
 </td>
 </tr>
 </table>

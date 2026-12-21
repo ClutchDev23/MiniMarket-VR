@@ -85,6 +85,16 @@ public class LectorCodigos : MonoBehaviour
         return mejor;
     }
 
+    /// <summary>Lee el producto al que se apunta con la mira (modo PC). False si no es un producto.</summary>
+    public bool LeerApuntado(Collider c)
+    {
+        if (c == null || Time.time - ultimaBip < enfriamiento) return false;
+        if (raizProductos == null) { var r = GameObject.Find("Productos"); if (r == null) return false; raizProductos = r.transform; }
+        if (!c.transform.IsChildOf(raizProductos)) return false;
+        Leer(c);
+        return true;
+    }
+
     void Leer(Collider detectado)
     {
         ultimaBip = Time.time;

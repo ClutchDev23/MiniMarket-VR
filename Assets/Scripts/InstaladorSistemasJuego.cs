@@ -60,12 +60,14 @@ public class InstaladorSistemasJuego : MonoBehaviour
         // ------------------------------------------------------------- menu de pausa
         if (instalarMenuPausa)
         {
-            var pausa = GetComponent<MenuPausa>();
+            // La escena ya trae su menu: con otro mas se abrian los dos encimados y
+            // "Reanudar" solo cerraba uno.
+            var pausa = Object.FindAnyObjectByType<MenuPausa>(FindObjectsInactive.Include);
             if (pausa == null) pausa = gameObject.AddComponent<MenuPausa>();
             pausa.escenaMenu = escenaMenu;
 
             // El disparador es el que escucha el boton del mando y abre el menu.
-            var disparador = GetComponent<DisparadorMenuPausa>();
+            var disparador = Object.FindAnyObjectByType<DisparadorMenuPausa>(FindObjectsInactive.Include);
             if (disparador == null) disparador = gameObject.AddComponent<DisparadorMenuPausa>();
             disparador.menuPausa = pausa;
             disparador.usarBotonPrimario = abrirConBotonPrimario;

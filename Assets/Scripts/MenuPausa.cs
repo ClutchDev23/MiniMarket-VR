@@ -72,7 +72,7 @@ public class MenuPausa : MonoBehaviour
 
         // La apertura la maneja DisparadorMenuPausa (detecta el boton A/Menu del
         // mando). Aqui solo se cierra con Escape, comodo en el editor.
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && abierto)
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && abierto && FrameCambio != Time.frameCount)
             Cerrar();
 
         // El panel va delante del jugador: si te mueves, se te vuelve a colocar.
@@ -86,10 +86,14 @@ public class MenuPausa : MonoBehaviour
     }
 
     // ------------------------------------------------------------------ abrir / cerrar
+    /// <summary>Frame del ultimo cambio: el mismo Escape no debe cerrar y volver a abrir.</summary>
+    public int FrameCambio { get; private set; } = -1;
+
     public void Abrir()
     {
         if (abierto || construyendo) return;
         abierto = true;
+        FrameCambio = Time.frameCount;
 
         Time.timeScale = 0f;
         if (panel) panel.SetActive(true);
@@ -106,6 +110,7 @@ public class MenuPausa : MonoBehaviour
     public void Cerrar()
     {
         abierto = false;
+        FrameCambio = Time.frameCount;
         if (panel) panel.SetActive(false);
         Time.timeScale = 1f;
     }
