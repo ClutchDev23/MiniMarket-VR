@@ -485,7 +485,8 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 <sub>Audio</sub>
 </td>
 <td align="center" width="20%">
-<b>Jesus Pezo Ramirez</b>
+<b>Jesus Pezo Ramirez</b><br>
+<sub>Pruebas del juego</sub>
 </td>
 <td align="center" width="20%">
 <b>Edward Pittman Medina</b><br>
