@@ -239,6 +239,22 @@ flowchart LR
 | **Pausa** | Botón **☰** (mando izquierdo) o **B** · **Escape** en PC | — |
 | **Hablar a un cliente** | Di una frase corta: *"hola"*, *"¿cómo va a pagar?"*, *"¿algo más?"*, *"gracias"*. En PC / Link basta con decirla; en el Quest solo, **mantén el stick izquierdo** mientras hablas (Wit.ai) | Mantén **V** y habla (con Wit.ai) |
 
+### ⌨️ Sin visor (PC)
+
+Si no hay un visor conectado, la tienda se juega con teclado y mouse. Sirve para probar cambios o mostrar el proyecto en una laptop; en el Quest no cambia nada.
+
+| Acción | Tecla |
+|---|---|
+| **Empezar** | Clic dentro del juego |
+| **Caminar** | **W A S D** (con **Shift**, más rápido) |
+| **Mirar y girar** | Mouse |
+| **Agarrar / soltar** | **E**, apuntando con el punto blanco |
+| **Escanear** | Con la pistola en la mano, clic sobre el producto |
+| **Tocar la pantalla** | Clic sobre el botón |
+| **Pausa** | **Escape** |
+| **Saltar un paso del tutorial** | **N** |
+| **Mostrar u ocultar la ayuda** | **F1** |
+
 
 <br>
 
@@ -389,9 +405,11 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 | Qué | Cómo correrlo |
 |---|---|
 | Pruebas en Unity (vuelto, nota, base de datos) | **Window › General › Test Runner › EditMode › Run All** |
+| La venta con la caja real y la tienda cargada | **Test Runner › PlayMode › Run All** |
+| Sensibilidad de la nota a sus pesos | `python tools/analisis_sensibilidad.py` |
 | Pruebas de la lógica sin Unity | `dotnet test tools/PruebasLogica` |
 | Base de datos de productos | `python tools/validar_base_datos.py` |
-| Integración continua | GitHub Actions corre las dos anteriores en cada push |
+| Integración continua | GitHub Actions corre la base de datos y la lógica en cada push |
 
 > [!NOTE]
 > Se comprueban los 5 000 montos de vuelto de S/ 0.10 a S/ 500 y que la sugerencia del botón **Ayuda** siempre use la menor cantidad de billetes y monedas. Detalles y resultados en [docs/VALIDACION.md](docs/VALIDACION.md).
@@ -402,6 +420,9 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 |---|---|
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Problema, requisitos, arquitectura, máquina de estados de la venta, modelo de datos y decisiones de diseño |
 | [docs/VALIDACION.md](docs/VALIDACION.md) | Estrategia de pruebas, resultados, limitaciones, impacto, normas y ética |
+| [Informe final](docs/entrega/Informe_CajeroXR.docx) | Informe completo del proyecto |
+| [Presentación](docs/entrega/Exposicion_CajeroXR.pptx) | Diapositivas de la exposición, con notas para quien expone |
+| [docs/EQUIPO.md](docs/EQUIPO.md) | Quién hizo qué, forma de trabajo e integridad académica |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Flujo de ramas, mensajes de commit y validaciones antes de subir |
 | [CREDITOS.md](CREDITOS.md) | Fuente y licencia de los recursos de terceros |
 | [LICENSE](LICENSE) | Licencia MIT del código del equipo |
@@ -413,6 +434,7 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 **✅ Listo**
 
 - [x] Menú VR y cuarto del menú
+- [x] Modo PC con teclado y mouse, sin visor
 - [x] Locomoción con joystick y moviendo los brazos
 - [x] Ciclo de día y noche
 - [x] Base de datos de productos con precios
@@ -449,13 +471,21 @@ La lógica que tiene que ser exacta (vuelto y nota del turno) está separada en 
 
 <table>
 <tr>
-<td align="center" width="50%">
+<td align="center" width="25%">
 <b>Abner Gonzales</b><br>
-<sub>Desarrollo</sub>
+<sub>Juego e interacción</sub>
 </td>
-<td align="center" width="50%">
+<td align="center" width="25%">
 <b>Hubert Hilario</b><br>
-<sub>Desarrollo</sub>
+<sub>Base y ambiente</sub>
+</td>
+<td align="center" width="25%">
+<b>Marlon Ayala</b><br>
+<sub>Audio</sub>
+</td>
+<td align="center" width="25%">
+<b>Edward</b><br>
+<sub>Calidad y documentación</sub>
 </td>
 </tr>
 </table>
